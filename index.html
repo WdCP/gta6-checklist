@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14111c">
+<meta name="robots" content="noindex">
+<title>GTA VI · Checklist Capítulo 1</title>
+<style>
+  :root {
+    --bg: #14111c;
+    --card: #1e1a29;
+    --line: #2e2840;
+    --text: #ece8f4;
+    --muted: #a39cb5;
+    --accent: #ff5fa2;
+    --accent2: #ffb35c;
+    --done: #6b6480;
+    --warn: #ffcf5c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 0 14px 64px; }
+
+  header {
+    position: sticky; top: 0; z-index: 5;
+    background: linear-gradient(var(--bg) 80%, transparent);
+    padding: 16px 0 12px;
+  }
+  h1 { margin: 0; font-size: 1.35rem; letter-spacing: .01em; }
+  h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .progress { margin-top: 10px; display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--muted); }
+  .bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .25s; }
+
+  .notice {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 12px 14px; font-size: .92rem; margin: 6px 0 18px;
+  }
+  .notice p { margin: 0 0 6px; } .notice p:last-child { margin: 0; }
+
+  h2 { font-size: 1.1rem; margin: 30px 0 4px; }
+  h2 small { display: block; color: var(--muted); font-weight: 400; font-size: .82rem; }
+  h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent2); margin: 22px 0 8px; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0 0 8px; }
+  ul ul { margin: 8px 0 0 30px; }
+
+  label.item {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  label.item input {
+    appearance: none; -webkit-appearance: none; flex: 0 0 auto;
+    width: 24px; height: 24px; margin: 0; border-radius: 7px;
+    border: 2px solid var(--muted); display: grid; place-content: center;
+    transition: background .15s, border-color .15s;
+  }
+  label.item input::after {
+    content: ""; width: 12px; height: 7px; border: 3px solid #14111c;
+    border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px) scale(0);
+    transition: transform .15s;
+  }
+  label.item input:checked { background: var(--accent); border-color: var(--accent); }
+  label.item input:checked::after { transform: rotate(-45deg) translate(1px,-1px) scale(1); }
+  label.item input:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  label.item:has(input:checked) .txt { color: var(--done); text-decoration: line-through; text-decoration-color: var(--line); }
+  .txt { flex: 1; }
+  .note { color: var(--muted); font-size: .9rem; padding: 4px 4px 4px 2px; }
+  .warn { color: var(--warn); }
+  em { color: #d7c9ff; font-style: italic; }
+  b { color: #fff; }
+
+  details.spoiler {
+    background: repeating-linear-gradient(-45deg, #241d33, #241d33 10px, #1e1a29 10px, #1e1a29 20px);
+    border: 1px dashed var(--accent); border-radius: 12px; padding: 0; margin: 0 0 8px;
+  }
+  details.spoiler > summary {
+    list-style: none; cursor: pointer; padding: 12px 14px; font-size: .92rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  details.spoiler > summary::-webkit-details-marker { display: none; }
+  details.spoiler > summary small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
+  details.spoiler[open] { background: var(--bg); }
+  details.spoiler[open] > summary small::after { content: " (toque para esconder)"; }
+  details.spoiler > ul, details.spoiler > p { padding: 0 10px 10px; margin: 0; }
+
+  .reset {
+    display: block; margin: 40px auto 0; background: none; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font: inherit; font-size: .85rem;
+  }
+  footer { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span>GTA VI</span> · Checklist Capítulo 1</h1>
+    <div class="progress"><div class="bar"><div id="bar"></div></div><span id="count">0/0</span></div>
+  </header>
+
+  <div class="notice">
+    <p>⛔ <b>Ponto sem volta:</b> iniciar <em>Tourist Trap</em> ("Take Up Mattia's Offer"). Depois disso, <em>Tourist Trap</em> → <em>Home Sweet Home</em> → <em>Discharge Time</em> rodam em sequência, sem mundo aberto.</p>
+    <p>💾 Faça um <b>save manual separado</b> antes de ir ao marcador do Mattia. O jogo não tem replay de missão.</p>
+    <p>✅ Os checks ficam salvos só neste celular/navegador.</p>
+  </div>
+
+  <h2>🔒 Exclusivos do Capítulo 1<small>Perdíveis: faça antes do ponto sem volta</small></h2>
+
+  <h3>Roupas e acessórios</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="colar-lucia"><span class="txt">Colar personalizado da Lucia ($475, The Siren's Chest), depois de <em>Feng Shui</em></span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="oculos-lucia"><span class="txt">Óculos da Lucia (<em>Day Release</em>): converse com o casal no deck do meio do iate</span></label></li>
+    <li>
+      <details class="spoiler">
+        <summary>🔒 <b>Spoiler</b>: 1 item<small>Abra só depois de terminar <b>Foi pro Brejo</b> (<em>Swamped</em>)</small></summary>
+        <ul>
+          <li><label class="item"><input type="checkbox" data-id="oculos-donnie"><span class="txt">Óculos aviador do Donnie (<em>Don Gone</em>): prateleira ao lado da pia do banheiro do trailer. Registre no guarda-roupa depois. Um soco na briga pode derrubar os óculos; se cair, pegue de volta.</span></label></li>
+        </ul>
+      </details>
+    </li>
+    <li><label class="item"><input type="checkbox" data-id="rusty-anchor-roupa"><span class="txt">Camiseta + boné do Rusty Anchor (Jason): ficam à venda no bar depois de <em>Ring the Bell!</em></span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="yard-sale"><span class="txt">Venda de garagem da Ms. Sharleen, a dona do Gary (perto da casa do Jason, tenda azul, placa "Yard Sale"). Aparece depois do rum da Shirley. <span class="warn">⚠️ Não está confirmado se fecha no fim do capítulo; se não estiver lá, deixe passar um dia no jogo e volte de dia.</span></span></label>
+      <ul>
+        <li><label class="item"><input type="checkbox" data-id="yard-camiseta"><span class="txt">Camiseta Gator Howling Moon ($12)</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="yard-oculos"><span class="txt">Óculos redondos dourado/violeta ($2)</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="yard-tenis"><span class="txt">Tênis azul-claro de segunda mão <span class="warn">(⚠️ só um guia cita)</span></span></label></li>
+      </ul>
+    </li>
+    <li><label class="item"><input type="checkbox" data-id="jaqueta-andy"><span class="txt">Jaqueta da Andy (<em>Home Sweet Home</em>, depois do ponto sem volta): do lado de fora da casa, <b>ligue para a Andy</b> e chegue ao carro dela sem ser visto pela polícia. Fugir de outro jeito faz perder a jaqueta.</span></label></li>
+  </ul>
+
+  <h3>Armas</h3>
+  <ul>
+    <li>
+      <details class="spoiler">
+        <summary>🔒 <b>Spoiler</b>: 1 item<small>Abra só depois de terminar <b>Foi pro Brejo</b> (<em>Swamped</em>)</small></summary>
+        <ul>
+          <li><label class="item"><input type="checkbox" data-id="revolver-donnie"><span class="txt">Revólver H&amp;L .38 do Donnie (<em>Don Gone</em>), a única arma perdível: porta-malas do Blista vermelho do Donnie, depois da briga. Pegue antes de destruir o carro (o jogo pede para levá-lo para fora de Key Lento antes).</span></label></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Itens</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="foto-tomas"><span class="txt">Foto do Tomás (<em>Home Sweet Home</em>, depois do ponto sem volta): prateleira à esquerda da porta da frente, ao sair da casa em chamas. Se não pegar, é perdida para sempre.</span></label></li>
+  </ul>
+
+  <h3>Revistas (casa do Jason)</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="rev-ashes"><span class="txt"><em>Ashes of Glory</em>: mesa ao lado da cama do Jason</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="rev-lethal"><span class="txt"><em>Lethal By Design</em>: mesa da sala</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="rev-orca"><span class="txt"><em>Orca: A Whole Different Animal</em>: mesa da sala, perto da janela leste</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="rev-offhook"><span class="txt"><em>Off the Hook</em>: depósito de ferramentas embaixo da casa</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="rev-bodycopy"><span class="txt"><em>Body Copy</em>: deck dos fundos, perto dos pesos</span></label></li>
+  </ul>
+
+  <h3>Missões secundárias e interações</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="reparos-casa"><span class="txt">5 reparos opcionais da casa do Jason (telhado, escada, corrimão, parede e pintura), antes de <em>Coming Home</em></span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="shirley-rum"><span class="txt">Rum da Shirley. Entregue o rum antes de investigar barulhos atrás da loja.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="shirley-scooter"><span class="txt">Scooter da Shirley</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ring-the-bell"><span class="txt"><em>Ring the Bell!</em> (Cal / Rusty Anchor): vá ao bar antes de encontrar o Brian na marina</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="meditacao-lucia"><span class="txt">Meditação da Lucia na varanda (manhã seguinte a <em>Down to Earth</em>)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="clock-out"><span class="txt"><em>Clock Out</em>: ligação da Lucia depois de <em>Day Release</em>; chegue ao Community Center antes das 16h</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="mandy-vizinho"><span class="txt">Mandy filmando o vizinho pelado</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="gary-jacare"><span class="txt">Vizinha com o jacaré (Gary)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="find-lost-drugs"><span class="txt"><em>Find the Lost Drugs</em> (mensagem do Cal): 4 pacotes em terra (Recreation Area, Burned Houses, Pelican Valley, Thorpe Adventures)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="donnies-lost-drugs"><span class="txt"><em>Donnie's Lost Drugs</em> (liberada depois de <b>Foi pro Brejo</b> / <em>Swamped</em>): mergulho no barco afundado perto de Corsair Key; a carga fica num compartimento na traseira. Paga $1.200.</span></label></li>
+    <li>
+      <details class="spoiler">
+        <summary>🔒 <b>Spoiler</b>: onde vender as drogas<small>Abra só depois de terminar <b>Foi pro Brejo</b> (<em>Swamped</em>)</small></summary>
+        <p class="note">Venda no <b>depósito do Brian</b>. O trailer do Donnie para de comprar em <b>Foi pro Brejo</b> (<em>Swamped</em>). Antes disso, o trailer paga mais.</p>
+      </details>
+    </li>
+  </ul>
+
+  <h3>Dinheiro (tudo fora da Family Savings é perdido)</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="family-savings"><span class="txt">Depositar $5.000 na Family Savings (BuckMe)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="esconderijo"><span class="txt">Esvaziar o esconderijo no chão da casa do Jason. Não tente pegar esse dinheiro durante <em>Home Sweet Home</em>: a Lucia pega fogo e a missão reinicia.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="caixa-correio"><span class="txt">Conferir a caixa de correio (pagamentos pendentes)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="gastar-resto"><span class="txt">Gastar o dinheiro do bolso e o saldo principal do BuckMe (armas, munição, roupas, tatuagens). Não gaste no Ganado, porque ele não vai para o capítulo 2.</span></label></li>
+  </ul>
+
+  <h2>🗺️ Não exclusivos<small>Rastreio geral, sem pressa: dá para fazer depois do capítulo 1</small></h2>
+
+  <h3>Itens e armas</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="charutos"><span class="txt">Charutos Macizo: a caixa da Mandy (<em>Pipework</em>) é só do capítulo 1, mas o item aparece depois em outros lugares.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="nipper"><span class="txt">Nipper .38 silenciado: barco espião abandonado, ponta sul da ilha central de Permit Keys</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="fuzil-torre"><span class="txt">Fuzil de precisão + paraquedas: torre perto do trailer do Donnie / da casa do Jason</span></label></li>
+  </ul>
+
+  <h3>Eventos aleatórios e encontros</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="ev-velha-scooter"><span class="txt">Velha roubando um cara com scooter</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-carro-drogas"><span class="txt">Mulher com carro quebrado e drogas no porta-malas</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-atm"><span class="txt">Assalto no caixa eletrônico</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-baleia"><span class="txt">3 caras na estátua da baleia (Wonder Whale)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-jimmy"><span class="txt">Jimmy, o velho marinheiro bêbado. A arma de arpão dele (Arras Bullhead) é um arpão comum, não precisa pegar.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-alan-janet"><span class="txt">Alan e Janet (marido procurando a esposa)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-pe-grande"><span class="txt">Pé Grande (a história dele continua depois)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-aviao"><span class="txt">Avião caído com drogas</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-imortal"><span class="txt">Desconhecido "imortal" (torre de rádio perto da casa do Jason) <span class="warn">⚠️ Pode ser só boato.</span></span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-vidente"><span class="txt">Vidente (Key Lento): leituras de $1 a $1.000</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-van-tigre"><span class="txt">Van presa com tigre (sul de Maroon Key / sudoeste de Key Lento)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-cachorro-jetski"><span class="txt">Cachorro no jet-ski (Gambit Bay): cerca de $1.200 + óculos, acontece uma vez só</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-sereio"><span class="txt">Sereio na sessão de fotos (ilha Shoeless Keys)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-cigarro"><span class="txt">Cara pedindo cigarro no Tourist Information</span></label></li>
+  </ul>
+
+  <h3>Locais de saque e roubos</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="saque-papagaio"><span class="txt">Papagaio atrás da Three Sheets Liquor (repetível)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="saque-colecionador"><span class="txt">Casa do colecionador de armas (sudeste de Key Lento)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="saque-casa-vidente"><span class="txt">Casa da vidente (invasão, leste de Key Lento)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="saque-palafita"><span class="txt">Palafita depois do tiroteio (nordeste de Corsair Key): dinheiro, cocaína e tábua solta no chão</span></label></li>
+  </ul>
+
+  <h3>Outros (não precisa marcar)</h3>
+  <ul>
+    <li class="note">• Mergulhos de tesouro do Kenton: ele volta a mandar mensagem depois.</li>
+    <li class="note">• Fliperama da sala do Jason: volta no capítulo 3.</li>
+  </ul>
+
+  <button class="reset" id="reset" type="button">Desmarcar tudo</button>
+  <footer>Lista montada a partir de guias da comunidade. Pode ter erros.</footer>
+</main>
+
+<script>
+(function () {
+  var KEY = "gta6-cap1-checks";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox][data-id]'));
+  var bar = document.getElementById("bar");
+  var count = document.getElementById("count");
+
+  function update() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    count.textContent = done + "/" + boxes.length;
+    bar.style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + "%";
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.dataset.id];
+    b.addEventListener("change", function () {
+      if (b.checked) saved[b.dataset.id] = 1; else delete saved[b.dataset.id];
+      save(); update();
+    });
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!confirm("Desmarcar todos os itens?")) return;
+    saved = {}; save();
+    boxes.forEach(function (b) { b.checked = false; });
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
