@@ -49,13 +49,33 @@
   }
   .notice p { margin: 0 0 6px; } .notice p:last-child { margin: 0; }
 
-  h2 { font-size: 1.1rem; margin: 30px 0 4px; }
+  h2 { font-size: 1.1rem; margin: 34px 0 10px; }
   h2 small { display: block; color: var(--muted); font-weight: 400; font-size: .82rem; }
   h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent2); margin: 22px 0 8px; }
 
   ul { list-style: none; margin: 0; padding: 0; }
   li { margin: 0 0 8px; }
   ul ul { margin: 8px 0 0 30px; }
+
+  /* Missões */
+  .mission { position: relative; padding: 0 0 18px 34px; }
+  .mission::before {
+    content: ""; position: absolute; left: 11px; top: 26px; bottom: -4px; width: 2px; background: var(--line);
+  }
+  .mission:last-of-type::before { display: none; }
+  .num {
+    position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--accent); color: var(--text);
+    font-size: .72rem; font-weight: 700; display: grid; place-content: center;
+  }
+  .mission.pnr .num { border-color: var(--warn); background: #3a2f12; }
+  .mname { font-weight: 700; font-size: 1.02rem; }
+  .mdesc { color: var(--muted); font-size: .9rem; margin: 2px 0 8px; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+  .tag.pnr { background: var(--warn); color: #14111c; }
+  .tag.opt { background: var(--line); color: var(--muted); }
+  .sub { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent2); margin: 10px 0 6px; }
+  .none { color: var(--done); font-size: .88rem; font-style: italic; }
 
   label.item {
     display: flex; gap: 12px; align-items: flex-start;
@@ -95,7 +115,7 @@
   details.spoiler > summary small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
   details.spoiler[open] { background: var(--bg); }
   details.spoiler[open] > summary small::after { content: " (toque para esconder)"; }
-  details.spoiler > ul, details.spoiler > p { padding: 0 10px 10px; margin: 0; }
+  details.spoiler > .inner { padding: 0 12px 12px; }
 
   .reset {
     display: block; margin: 40px auto 0; background: none; color: var(--muted);
@@ -107,57 +127,237 @@
 <body>
 <main>
   <header>
-    <h1><span>GTA VI</span> · Checklist Capítulo 1</h1>
+    <h1><span>GTA VI</span> · Capítulo 1 por missão</h1>
     <div class="progress"><div class="bar"><div id="bar"></div></div><span id="count">0/0</span></div>
   </header>
 
   <div class="notice">
-    <p>⛔ <b>Ponto sem volta:</b> iniciar <em>Tourist Trap</em> ("Take Up Mattia's Offer"). Depois disso, <em>Tourist Trap</em> → <em>Home Sweet Home</em> → <em>Discharge Time</em> rodam em sequência, sem mundo aberto.</p>
-    <p>💾 Faça um <b>save manual separado</b> antes de ir ao marcador do Mattia. O jogo não tem replay de missão.</p>
+    <p>⛔ <b>Ponto sem volta:</b> iniciar <em>Tourist Trap</em> ("Take Up Mattia's Offer"). Faça um <b>save manual separado</b> antes. O jogo não tem replay de missão.</p>
+    <p>📋 Os itens aparecem na missão que os libera ou em que acontecem. O que não pertence a nenhuma missão fica no fim.</p>
     <p>✅ Os checks ficam salvos só neste celular/navegador.</p>
   </div>
 
-  <h2>🔒 Exclusivos do Capítulo 1<small>Perdíveis: faça antes do ponto sem volta</small></h2>
+  <h2>📖 Missões principais<small>Algumas podem ser feitas em outra ordem; a sequência abaixo é a mais comum</small></h2>
 
-  <h3>Roupas e acessórios</h3>
-  <ul>
-    <li><label class="item"><input type="checkbox" data-id="colar-lucia"><span class="txt">Colar personalizado da Lucia ($475, The Siren's Chest), depois de <em>Feng Shui</em></span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="oculos-lucia"><span class="txt">Óculos da Lucia (<em>Day Release</em>): converse com o casal no deck do meio do iate</span></label></li>
-    <li>
-      <details class="spoiler">
-        <summary>🔒 <b>Spoiler</b>: 1 item<small>Abra só depois de terminar <b>Foi pro Brejo</b> (<em>Swamped</em>)</small></summary>
+  <section class="mission">
+    <div class="num">1</div>
+    <div class="mname">Prologue</div>
+    <div class="mdesc">Introdução da história com a Lucia.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">2</div>
+    <div class="mname">Gone Fishing</div>
+    <div class="mdesc">Primeiro trabalho do Jason com o Cal, de barco, nos pântanos.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">3</div>
+    <div class="mname">Gear Up</div>
+    <div class="mdesc">Comprar uma arma longa na loja de armas.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">4</div>
+    <div class="mname">Just a Scratch</div>
+    <div class="mdesc">Levar o Ganado para consertar e pintar na oficina.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">5</div>
+    <div class="mname">Lab Fees</div>
+    <div class="mdesc">Cobrar um aluguel e fazer uma entrega para o Brian.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">6</div>
+    <div class="mname">Unwanted Attention</div>
+    <div class="mdesc">Recuperar um carro apreendido para o Brian.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">7</div>
+    <div class="mname">Pipework</div>
+    <div class="mdesc">Consertar a pia da Mandy para receber o aluguel.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li class="note">• Caixa de charutos Macizo que a Mandy joga fora. Não é exclusiva: o item aparece depois em outros lugares.</li>
+    </ul>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="shirley-rum"><span class="txt">Rum da Shirley. Entregue o rum antes de investigar barulhos atrás da loja.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="shirley-scooter"><span class="txt">Scooter da Shirley (depois do rum)</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="yard-sale"><span class="txt">Venda de garagem da Ms. Sharleen, a dona do Gary (perto da casa do Jason, tenda azul, placa "Yard Sale"). Aparece depois do rum. <span class="warn">⚠️ Não está confirmado se fecha no fim do capítulo; se não estiver lá, deixe passar um dia no jogo e volte de dia.</span></span></label>
         <ul>
-          <li><label class="item"><input type="checkbox" data-id="oculos-donnie"><span class="txt">Óculos aviador do Donnie (<em>Don Gone</em>): prateleira ao lado da pia do banheiro do trailer. Registre no guarda-roupa depois. Um soco na briga pode derrubar os óculos; se cair, pegue de volta.</span></label></li>
+          <li><label class="item"><input type="checkbox" data-id="yard-camiseta"><span class="txt">Camiseta Gator Howling Moon ($12)</span></label></li>
+          <li><label class="item"><input type="checkbox" data-id="yard-oculos"><span class="txt">Óculos redondos dourado/violeta ($2)</span></label></li>
+          <li><label class="item"><input type="checkbox" data-id="yard-tenis"><span class="txt">Tênis azul-claro de segunda mão <span class="warn">(⚠️ só um guia cita)</span></span></label></li>
         </ul>
-      </details>
-    </li>
-    <li><label class="item"><input type="checkbox" data-id="rusty-anchor-roupa"><span class="txt">Camiseta + boné do Rusty Anchor (Jason): ficam à venda no bar depois de <em>Ring the Bell!</em></span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="yard-sale"><span class="txt">Venda de garagem da Ms. Sharleen, a dona do Gary (perto da casa do Jason, tenda azul, placa "Yard Sale"). Aparece depois do rum da Shirley. <span class="warn">⚠️ Não está confirmado se fecha no fim do capítulo; se não estiver lá, deixe passar um dia no jogo e volte de dia.</span></span></label>
-      <ul>
-        <li><label class="item"><input type="checkbox" data-id="yard-camiseta"><span class="txt">Camiseta Gator Howling Moon ($12)</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="yard-oculos"><span class="txt">Óculos redondos dourado/violeta ($2)</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="yard-tenis"><span class="txt">Tênis azul-claro de segunda mão <span class="warn">(⚠️ só um guia cita)</span></span></label></li>
-      </ul>
-    </li>
-    <li><label class="item"><input type="checkbox" data-id="jaqueta-andy"><span class="txt">Jaqueta da Andy (<em>Home Sweet Home</em>, depois do ponto sem volta): do lado de fora da casa, <b>ligue para a Andy</b> e chegue ao carro dela sem ser visto pela polícia. Fugir de outro jeito faz perder a jaqueta.</span></label></li>
-  </ul>
+      </li>
+    </ul>
+  </section>
 
-  <h3>Armas</h3>
-  <ul>
-    <li>
-      <details class="spoiler">
-        <summary>🔒 <b>Spoiler</b>: 1 item<small>Abra só depois de terminar <b>Foi pro Brejo</b> (<em>Swamped</em>)</small></summary>
+  <section class="mission">
+    <div class="num">8</div>
+    <div class="mname">Hey Arnold!</div>
+    <div class="mdesc">Ir atrás de um devedor do Brian.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">9</div>
+    <div class="mname">Island Dreams</div>
+    <div class="mdesc">Mergulho atrás de tesouros com o Kenton.</div>
+    <div class="none">Nada perdível. Os mergulhos de tesouro do Kenton liberados aqui continuam depois.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">10</div>
+    <div class="mname">Feng Shui</div>
+    <div class="mdesc">Arrumar a sala da casa do Jason com o Cal.</div>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="colar-lucia"><span class="txt">Colar personalizado da Lucia: $475 na joalheria The Siren's Chest (sudoeste de Key Lento). Compre logo, porque a entrega leva alguns dias no jogo.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">11</div>
+    <div class="mname">Coming Home</div>
+    <div class="mdesc">Buscar a Lucia.</div>
+    <div class="sub">Antes de iniciar</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="reparos-casa"><span class="txt">5 reparos opcionais da casa do Jason (telhado, escada, corrimão, parede e pintura). Expiram quando esta missão começa.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">12</div>
+    <div class="mname">Clean Up After Donnie</div>
+    <div class="mdesc">Recuperar uma carga que o Donnie deixou para trás.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">13</div>
+    <div class="mname">Buck Me</div>
+    <div class="mdesc">Abrir uma conta no banco com a Lucia.</div>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="find-lost-drugs"><span class="txt"><em>Find the Lost Drugs</em> (mensagem do Cal): 4 pacotes em terra (Recreation Area, Burned Houses, Pelican Valley, Thorpe Adventures)</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="family-savings"><span class="txt">Depositar $5.000 na Family Savings (BuckMe). É o único dinheiro que passa para o capítulo 2.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">14</div>
+    <div class="mname">Down to Earth</div>
+    <div class="mdesc">Busca de uma carga no mar de hidroavião, para o Brian.</div>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="meditacao-lucia"><span class="txt">Meditação da Lucia na varanda: na manhã seguinte, siga a Lucia até a varanda e aceite.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">15</div>
+    <div class="mname">Clear Skies</div>
+    <div class="mdesc">Trabalho aéreo com o Brian e o Donnie.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">–</div>
+    <div class="mname">Building a Life <span class="tag opt">só um guia lista</span></div>
+    <div class="mdesc">Montar móveis com a Lucia.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">16</div>
+    <div class="mname">Day Release</div>
+    <div class="mdesc">Encontro com o Mattia num iate.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="oculos-lucia"><span class="txt">Óculos da Lucia: no deck do meio do iate, converse até o fim com o casal perto da escada.</span></label></li>
+    </ul>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="clock-out"><span class="txt"><em>Clock Out</em>: a Lucia liga durante o dia. Aceite e chegue de carro ao Key Lento Community Center antes das 16h. A ligação pode não acontecer em todo save.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">17</div>
+    <div class="mname">Swamped <span class="tag opt">PT: Foi pro Brejo</span></div>
+    <div class="mdesc">O Brian pede ajuda com um problema nos pântanos.</div>
+    <div class="sub">Antes de iniciar</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="ring-the-bell"><span class="txt"><em>Ring the Bell!</em>: o Cal manda mensagem no caminho. Vá ao bar Rusty Anchor antes de encontrar o Brian na marina.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="rusty-anchor-roupa"><span class="txt">Camiseta + boné do Rusty Anchor (Jason): ficam à venda no bar depois de <em>Ring the Bell!</em></span></label></li>
+    </ul>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="donnies-lost-drugs"><span class="txt"><em>Donnie's Lost Drugs</em>: mergulho no barco afundado perto de Corsair Key; a carga fica num compartimento na traseira. Paga $1.200.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">18</div>
+    <details class="spoiler">
+      <summary>🔒 <b>Missão 18 (spoiler)</b><small>Abra só depois de terminar <b>Swamped</b> (Foi pro Brejo)</small></summary>
+      <div class="inner">
+        <div class="mname">Don Gone</div>
+        <div class="mdesc">Fazer parecer que o Donnie foi embora da cidade.</div>
+        <div class="sub">Durante a missão</div>
         <ul>
-          <li><label class="item"><input type="checkbox" data-id="revolver-donnie"><span class="txt">Revólver H&amp;L .38 do Donnie (<em>Don Gone</em>), a única arma perdível: porta-malas do Blista vermelho do Donnie, depois da briga. Pegue antes de destruir o carro (o jogo pede para levá-lo para fora de Key Lento antes).</span></label></li>
+          <li><label class="item"><input type="checkbox" data-id="oculos-donnie"><span class="txt">Óculos aviador do Donnie: prateleira ao lado da pia do banheiro do trailer. Registre no guarda-roupa depois. Um soco na briga pode derrubar os óculos; se cair, pegue de volta.</span></label></li>
+          <li><label class="item"><input type="checkbox" data-id="revolver-donnie"><span class="txt">Revólver H&amp;L .38 do Donnie, a única arma perdível: porta-malas do Blista vermelho, depois da briga. Pegue antes de destruir o carro (o jogo pede para levá-lo para fora de Key Lento antes).</span></label></li>
         </ul>
-      </details>
-    </li>
-  </ul>
+      </div>
+    </details>
+  </section>
 
-  <h3>Itens</h3>
-  <ul>
-    <li><label class="item"><input type="checkbox" data-id="foto-tomas"><span class="txt">Foto do Tomás (<em>Home Sweet Home</em>, depois do ponto sem volta): prateleira à esquerda da porta da frente, ao sair da casa em chamas. Se não pegar, é perdida para sempre.</span></label></li>
-  </ul>
+  <section class="mission">
+    <div class="num">19</div>
+    <div class="mname">Recalibration</div>
+    <div class="mdesc">Dia tranquilo com o Cal e a Lucia: cerveja e pescaria.</div>
+    <div class="none">Nada perdível. É a última chance tranquila de terminar o que falta (veja o fim da página).</div>
+  </section>
+
+  <section class="mission pnr">
+    <div class="num">20</div>
+    <div class="mname">Tourist Trap <span class="tag pnr">PONTO SEM VOLTA</span></div>
+    <div class="mdesc">Um trabalho para o Mattia. Aparece no mapa como "Take Up Mattia's Offer".</div>
+    <div class="none">Nada perdível na missão. A partir dela, as três últimas missões rodam em sequência, sem mundo aberto. 💾 Save manual antes.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">21</div>
+    <div class="mname">Home Sweet Home</div>
+    <div class="mdesc">Missão com a Lucia na casa do Jason.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="foto-tomas"><span class="txt">Foto do Tomás: prateleira à esquerda da porta da frente, ao sair da casa em chamas. Se não pegar, é perdida para sempre.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="jaqueta-andy"><span class="txt">Jaqueta da Andy: do lado de fora da casa, <b>ligue para a Andy</b> e chegue ao carro dela sem ser visto pela polícia. Fugir de outro jeito faz perder a jaqueta.</span></label></li>
+      <li class="note">• Não tente pegar o dinheiro do esconderijo nesta missão: a Lucia pega fogo e a missão reinicia.</li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">22</div>
+    <div class="mname">Discharge Time</div>
+    <div class="mdesc">Última missão do capítulo, com a Lucia.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <h2>🔒 Perdíveis sem missão específica<small>Faça antes de <em>Tourist Trap</em></small></h2>
 
   <h3>Revistas (casa do Jason)</h3>
   <ul>
@@ -168,33 +368,24 @@
     <li><label class="item"><input type="checkbox" data-id="rev-bodycopy"><span class="txt"><em>Body Copy</em>: deck dos fundos, perto dos pesos</span></label></li>
   </ul>
 
-  <h3>Missões secundárias e interações</h3>
+  <h3>Vizinhança do Jason</h3>
   <ul>
-    <li><label class="item"><input type="checkbox" data-id="reparos-casa"><span class="txt">5 reparos opcionais da casa do Jason (telhado, escada, corrimão, parede e pintura), antes de <em>Coming Home</em></span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="shirley-rum"><span class="txt">Rum da Shirley. Entregue o rum antes de investigar barulhos atrás da loja.</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="shirley-scooter"><span class="txt">Scooter da Shirley</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="ring-the-bell"><span class="txt"><em>Ring the Bell!</em> (Cal / Rusty Anchor): vá ao bar antes de encontrar o Brian na marina</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="meditacao-lucia"><span class="txt">Meditação da Lucia na varanda (manhã seguinte a <em>Down to Earth</em>)</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="clock-out"><span class="txt"><em>Clock Out</em>: ligação da Lucia depois de <em>Day Release</em>; chegue ao Community Center antes das 16h</span></label></li>
     <li><label class="item"><input type="checkbox" data-id="mandy-vizinho"><span class="txt">Mandy filmando o vizinho pelado</span></label></li>
     <li><label class="item"><input type="checkbox" data-id="gary-jacare"><span class="txt">Vizinha com o jacaré (Gary)</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="find-lost-drugs"><span class="txt"><em>Find the Lost Drugs</em> (mensagem do Cal): 4 pacotes em terra (Recreation Area, Burned Houses, Pelican Valley, Thorpe Adventures)</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="donnies-lost-drugs"><span class="txt"><em>Donnie's Lost Drugs</em> (liberada depois de <b>Foi pro Brejo</b> / <em>Swamped</em>): mergulho no barco afundado perto de Corsair Key; a carga fica num compartimento na traseira. Paga $1.200.</span></label></li>
   </ul>
 
   <h3>Dinheiro (tudo fora da Family Savings é perdido)</h3>
   <ul>
-    <li><label class="item"><input type="checkbox" data-id="family-savings"><span class="txt">Depositar $5.000 na Family Savings (BuckMe)</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="esconderijo"><span class="txt">Esvaziar o esconderijo no chão da casa do Jason. Não tente pegar esse dinheiro durante <em>Home Sweet Home</em>: a Lucia pega fogo e a missão reinicia.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="esconderijo"><span class="txt">Esvaziar o esconderijo no chão da casa do Jason</span></label></li>
     <li><label class="item"><input type="checkbox" data-id="caixa-correio"><span class="txt">Conferir a caixa de correio (pagamentos pendentes)</span></label></li>
     <li><label class="item"><input type="checkbox" data-id="gastar-resto"><span class="txt">Gastar o dinheiro do bolso e o saldo principal do BuckMe (armas, munição, roupas, tatuagens). Não gaste no Ganado, porque ele não vai para o capítulo 2.</span></label></li>
   </ul>
 
-  <h2>🗺️ Não exclusivos<small>Rastreio geral, sem pressa: dá para fazer depois do capítulo 1</small></h2>
+  <h2>🗺️ Não perdíveis<small>Rastreio geral, sem pressa: dá para fazer depois do capítulo 1</small></h2>
 
   <h3>Itens e armas</h3>
   <ul>
-    <li><label class="item"><input type="checkbox" data-id="charutos"><span class="txt">Charutos Macizo: a caixa da Mandy (<em>Pipework</em>) é só do capítulo 1, mas o item aparece depois em outros lugares.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="charutos"><span class="txt">Charutos Macizo (o item aparece em outros lugares depois)</span></label></li>
     <li><label class="item"><input type="checkbox" data-id="nipper"><span class="txt">Nipper .38 silenciado: barco espião abandonado, ponta sul da ilha central de Permit Keys</span></label></li>
     <li><label class="item"><input type="checkbox" data-id="fuzil-torre"><span class="txt">Fuzil de precisão + paraquedas: torre perto do trailer do Donnie / da casa do Jason</span></label></li>
   </ul>
@@ -227,7 +418,7 @@
 
   <h3>Outros (não precisa marcar)</h3>
   <ul>
-    <li class="note">• Mergulhos de tesouro do Kenton: ele volta a mandar mensagem depois.</li>
+    <li class="note">• Mergulhos de tesouro do Kenton: continuam depois do capítulo.</li>
     <li class="note">• Fliperama da sala do Jason: volta no capítulo 3.</li>
   </ul>
 
@@ -237,6 +428,7 @@
 
 <script>
 (function () {
+  // Mesma chave e mesmos IDs da página principal: os checks valem nas duas.
   var KEY = "gta6-cap1-checks";
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
@@ -250,7 +442,6 @@
     count.textContent = done + "/" + boxes.length;
     bar.style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + "%";
   }
-
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
   }
