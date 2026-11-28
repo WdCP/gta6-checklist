@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14111c">
+<meta name="robots" content="noindex">
+<title>GTA VI · Checklist (teste)</title>
+<style>
+  :root {
+    --bg: #14111c;
+    --card: #1e1a29;
+    --line: #2e2840;
+    --text: #ece8f4;
+    --muted: #a39cb5;
+    --accent: #ff5fa2;
+    --accent2: #ffb35c;
+    --done: #6b6480;
+    --warn: #ffcf5c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 0 14px 64px; }
+
+  header {
+    position: sticky; top: 0; z-index: 5;
+    background: linear-gradient(var(--bg) 80%, transparent);
+    padding: 16px 0 12px;
+  }
+  h1 { margin: 0; font-size: 1.35rem; letter-spacing: .01em; }
+  h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .progress { margin-top: 10px; display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--muted); }
+  .bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .25s; }
+
+  .notice {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 12px 14px; font-size: .92rem; margin: 6px 0 18px;
+  }
+  .notice p { margin: 0 0 6px; } .notice p:last-child { margin: 0; }
+
+  h2 { font-size: 1.1rem; margin: 34px 0 10px; }
+  h2 small { display: block; color: var(--muted); font-weight: 400; font-size: .82rem; }
+  h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent2); margin: 22px 0 8px; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0 0 8px; }
+  ul ul { margin: 8px 0 0 30px; }
+
+  /* Missões */
+  .mission { position: relative; padding: 0 0 18px 34px; }
+  .mission::before {
+    content: ""; position: absolute; left: 11px; top: 26px; bottom: -4px; width: 2px; background: var(--line);
+  }
+  .mission:last-of-type::before { display: none; }
+  .num {
+    position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--accent); color: var(--text);
+    font-size: .72rem; font-weight: 700; display: grid; place-content: center;
+  }
+  .mission.pnr .num { border-color: var(--warn); background: #3a2f12; }
+  .mname { font-weight: 700; font-size: 1.02rem; }
+  .mdesc { color: var(--muted); font-size: .9rem; margin: 2px 0 8px; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+  .tag.pnr { background: var(--warn); color: #14111c; }
+  .tag.opt { background: var(--line); color: var(--muted); }
+  .sub { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent2); margin: 10px 0 6px; }
+  .none { color: var(--done); font-size: .88rem; font-style: italic; }
+
+  label.item {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  label.item input {
+    appearance: none; -webkit-appearance: none; flex: 0 0 auto;
+    width: 24px; height: 24px; margin: 0; border-radius: 7px;
+    border: 2px solid var(--muted); display: grid; place-content: center;
+    transition: background .15s, border-color .15s;
+  }
+  label.item input::after {
+    content: ""; width: 12px; height: 7px; border: 3px solid #14111c;
+    border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px) scale(0);
+    transition: transform .15s;
+  }
+  label.item input:checked { background: var(--accent); border-color: var(--accent); }
+  label.item input:checked::after { transform: rotate(-45deg) translate(1px,-1px) scale(1); }
+  label.item input:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  label.item:has(input:checked) .txt { color: var(--done); text-decoration: line-through; text-decoration-color: var(--line); }
+  .txt { flex: 1; }
+  .note { color: var(--muted); font-size: .9rem; padding: 4px 4px 4px 2px; }
+  .warn { color: var(--warn); }
+  em { color: #d7c9ff; font-style: italic; }
+  b { color: #fff; }
+
+  details.spoiler {
+    background: repeating-linear-gradient(-45deg, #241d33, #241d33 10px, #1e1a29 10px, #1e1a29 20px);
+    border: 1px dashed var(--accent); border-radius: 12px; padding: 0; margin: 0 0 8px;
+  }
+  details.spoiler > summary {
+    list-style: none; cursor: pointer; padding: 12px 14px; font-size: .92rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  details.spoiler > summary::-webkit-details-marker { display: none; }
+  details.spoiler > summary small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
+  details.spoiler[open] { background: var(--bg); }
+  details.spoiler[open] > summary small::after { content: " (toque para esconder)"; }
+  details.spoiler > .inner { padding: 0 12px 12px; }
+
+  .reset {
+    display: block; margin: 40px auto 0; background: none; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font: inherit; font-size: .85rem;
+  }
+  footer { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 18px; }
+
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin: 12px -14px 0; padding: 0 14px 2px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button {
+    flex: 0 0 auto; font: inherit; font-size: .85rem; font-weight: 600; color: var(--muted);
+    background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tabs button[aria-selected="true"] { color: #14111c; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; }
+  .empty { text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 36px 16px; margin-top: 10px; }
+  .savednote { text-align: center; color: var(--muted); font-size: .82rem; margin: 36px 0 0; }
+  .reset { margin-top: 12px !important; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><span>GTA VI</span> · Checklist</h1>
+  <nav class="tabs" role="tablist">
+    <button data-tab="cap1">Cap. 1</button>
+    <button data-tab="cap2">Cap. 2</button>
+    <button data-tab="cap3">Cap. 3</button>
+    <button data-tab="cap4">Cap. 4</button>
+    <button data-tab="cap5">Cap. 5</button>
+    <button data-tab="unicos">Eventos únicos</button>
+    <button data-tab="repetiveis">Eventos repetíveis</button>
+  </nav>
+  <div class="progress"><div class="bar"><div id="bar"></div></div><span id="count">0/0</span></div>
+</header>
+
+<section class="panel" id="cap1">
+<div class="notice">
+    <p>⛔ <b>Ponto sem volta:</b> iniciar <em>Tourist Trap</em> ("Take Up Mattia's Offer"). Faça um <b>save manual separado</b> antes. O jogo não tem replay de missão.</p>
+    <p>📋 Os itens aparecem na missão que os libera ou em que acontecem. O que não pertence a nenhuma missão fica no fim.</p>
+      </div>
+
+  <h2>📖 Missões principais<small>Algumas podem ser feitas em outra ordem; a sequência abaixo é a mais comum</small></h2>
+
+  <section class="mission">
+    <div class="num">1</div>
+    <div class="mname">Prologue</div>
+    <div class="mdesc">Introdução da história com a Lucia.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">2</div>
+    <div class="mname">Gone Fishing</div>
+    <div class="mdesc">Primeiro trabalho do Jason com o Cal, de barco, nos pântanos.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">3</div>
+    <div class="mname">Gear Up</div>
+    <div class="mdesc">Comprar uma arma longa na loja de armas.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">4</div>
+    <div class="mname">Just a Scratch</div>
+    <div class="mdesc">Levar o Ganado para consertar e pintar na oficina.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">5</div>
+    <div class="mname">Lab Fees</div>
+    <div class="mdesc">Cobrar um aluguel e fazer uma entrega para o Brian.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">6</div>
+    <div class="mname">Unwanted Attention</div>
+    <div class="mdesc">Recuperar um carro apreendido para o Brian.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">7</div>
+    <div class="mname">Pipework</div>
+    <div class="mdesc">Consertar a pia da Mandy para receber o aluguel.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li class="note">• Caixa de charutos Macizo que a Mandy joga fora. Não é exclusiva: o item aparece depois em outros lugares.</li>
+    </ul>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="shirley-rum"><span class="txt">Rum da Shirley. Entregue o rum antes de investigar barulhos atrás da loja.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="shirley-scooter"><span class="txt">Scooter da Shirley (depois do rum)</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="yard-sale"><span class="txt">Venda de garagem da Ms. Sharleen, a dona do Gary (perto da casa do Jason, tenda azul, placa "Yard Sale"). Aparece depois do rum. <span class="warn">⚠️ Não está confirmado se fecha no fim do capítulo; se não estiver lá, deixe passar um dia no jogo e volte de dia.</span></span></label>
+        <ul>
+          <li><label class="item"><input type="checkbox" data-id="yard-camiseta"><span class="txt">Camiseta Gator Howling Moon ($12)</span></label></li>
+          <li><label class="item"><input type="checkbox" data-id="yard-oculos"><span class="txt">Óculos redondos dourado/violeta ($2)</span></label></li>
+          <li><label class="item"><input type="checkbox" data-id="yard-tenis"><span class="txt">Tênis azul-claro de segunda mão <span class="warn">(⚠️ só um guia cita)</span></span></label></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">8</div>
+    <div class="mname">Hey Arnold!</div>
+    <div class="mdesc">Ir atrás de um devedor do Brian.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">9</div>
+    <div class="mname">Island Dreams</div>
+    <div class="mdesc">Mergulho atrás de tesouros com o Kenton.</div>
+    <div class="none">Nada perdível. Os mergulhos de tesouro do Kenton liberados aqui continuam depois.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">10</div>
+    <div class="mname">Feng Shui</div>
+    <div class="mdesc">Arrumar a sala da casa do Jason com o Cal.</div>
+    <div class="sub">Libera depois: preparativos para receber a Lucia (acabam quando <em>Coming Home</em> começa)</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="prep-mercado"><span class="txt">Fazer compras: no mercado de Key Lento, pegue 3 produtos marcados em rosa, coloque no porta-malas e leve para dentro da casa do Jason.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="prep-flores"><span class="txt">Comprar flores: barraca de flores no sul de Key Lento (buquê $10 ou rosas $25). São entregues em casa.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="prep-cabelo"><span class="txt">Cortar o cabelo (<em>Get The Chop</em>): salão Barnacle Beauties, ao lado da joalheria.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="prep-roupas"><span class="txt">Roupas da Lucia: atenda a ligação de número desconhecido (Andy), vá ao bar Manatee's Rest no norte de Key Lento, pegue a bolsa no carro dela e leve no porta-malas quando for buscar a Lucia.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="colar-lucia"><span class="txt">Colar personalizado da Lucia: $475 na joalheria The Siren's Chest (sudoeste de Key Lento). Compre logo, porque a entrega leva alguns dias no jogo.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">11</div>
+    <div class="mname">Coming Home</div>
+    <div class="mdesc">Buscar a Lucia.</div>
+    <div class="sub">Antes de iniciar</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="reparos-casa"><span class="txt">5 reparos opcionais da casa do Jason (telhado, escada, corrimão, parede e pintura). Expiram quando esta missão começa.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">12</div>
+    <div class="mname">Clean Up After Donnie</div>
+    <div class="mdesc">Recuperar uma carga que o Donnie deixou para trás.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">13</div>
+    <div class="mname">Buck Me</div>
+    <div class="mdesc">Abrir uma conta no banco com a Lucia.</div>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="find-lost-drugs"><span class="txt"><em>Find the Lost Drugs</em> (mensagem do Cal): 4 pacotes em terra (Recreation Area, Burned Houses, Pelican Valley, Thorpe Adventures)</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="family-savings"><span class="txt">Depositar $5.000 na Family Savings (BuckMe). É o único dinheiro que passa para o capítulo 2.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">14</div>
+    <div class="mname">Down to Earth</div>
+    <div class="mdesc">Busca de uma carga no mar de hidroavião, para o Brian.</div>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="meditacao-lucia"><span class="txt">Meditação da Lucia na varanda: na manhã seguinte, siga a Lucia até a varanda e aceite.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">15</div>
+    <div class="mname">Clear Skies</div>
+    <div class="mdesc">Trabalho aéreo com o Brian e o Donnie.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">–</div>
+    <div class="mname">Building a Life <span class="tag opt">só um guia lista</span></div>
+    <div class="mdesc">Montar móveis com a Lucia.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">16</div>
+    <div class="mname">Day Release</div>
+    <div class="mdesc">Encontro com o Mattia num iate.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="oculos-lucia"><span class="txt">Óculos da Lucia: no deck do meio do iate, converse até o fim com o casal perto da escada.</span></label></li>
+    </ul>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="clock-out"><span class="txt"><em>Clock Out</em>: a Lucia liga durante o dia. Aceite e chegue de carro ao Key Lento Community Center antes das 16h. A ligação pode não acontecer em todo save.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">17</div>
+    <div class="mname">Swamped <span class="tag opt">PT: Foi pro Brejo</span></div>
+    <div class="mdesc">O Brian pede ajuda com um problema nos pântanos.</div>
+    <div class="sub">Antes de iniciar</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="ring-the-bell"><span class="txt"><em>Ring the Bell!</em>: o Cal manda mensagem no caminho. Vá ao bar Rusty Anchor antes de encontrar o Brian na marina.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="rusty-anchor-roupa"><span class="txt">Camiseta + boné do Rusty Anchor (Jason): ficam à venda no bar depois de <em>Ring the Bell!</em></span></label></li>
+    </ul>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="donnies-lost-drugs"><span class="txt"><em>Donnie's Lost Drugs</em>: mergulho no barco afundado perto de Corsair Key; a carga fica num compartimento na traseira. Paga $1.200.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">18</div>
+    <details class="spoiler">
+      <summary>🔒 <b>Missão 18 (spoiler)</b><small>Abra só depois de terminar <b>Swamped</b> (Foi pro Brejo)</small></summary>
+      <div class="inner">
+        <div class="mname">Don Gone</div>
+        <div class="mdesc">Fazer parecer que o Donnie foi embora da cidade.</div>
+        <div class="sub">Durante a missão</div>
+        <ul>
+          <li><label class="item"><input type="checkbox" data-id="oculos-donnie"><span class="txt">Óculos aviador do Donnie: prateleira ao lado da pia do banheiro do trailer. Registre no guarda-roupa depois. Um soco na briga pode derrubar os óculos; se cair, pegue de volta.</span></label></li>
+          <li><label class="item"><input type="checkbox" data-id="revolver-donnie"><span class="txt">Revólver H&amp;L .38 do Donnie, a única arma perdível: porta-malas do Blista vermelho, depois da briga. Pegue antes de destruir o carro (o jogo pede para levá-lo para fora de Key Lento antes).</span></label></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="mission">
+    <div class="num">19</div>
+    <div class="mname">Recalibration</div>
+    <div class="mdesc">Dia tranquilo com o Cal e a Lucia: cerveja e pescaria.</div>
+    <div class="none">Nada perdível. É a última chance tranquila de terminar o que falta (veja o fim da página).</div>
+  </section>
+
+  <section class="mission pnr">
+    <div class="num">20</div>
+    <div class="mname">Tourist Trap <span class="tag pnr">PONTO SEM VOLTA</span></div>
+    <div class="mdesc">Um trabalho para o Mattia. Aparece no mapa como "Take Up Mattia's Offer".</div>
+    <div class="none">Nada perdível na missão. A partir dela, as três últimas missões rodam em sequência, sem mundo aberto. 💾 Save manual antes.</div>
+  </section>
+
+  <section class="mission">
+    <div class="num">21</div>
+    <div class="mname">Home Sweet Home</div>
+    <div class="mdesc">Missão com a Lucia na casa do Jason.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="foto-tomas"><span class="txt">Foto do Tomás: prateleira à esquerda da porta da frente, ao sair da casa em chamas. Se não pegar, é perdida para sempre.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="jaqueta-andy"><span class="txt">Jaqueta da Andy: do lado de fora da casa, <b>ligue para a Andy</b> e chegue ao carro dela sem ser visto pela polícia. Fugir de outro jeito faz perder a jaqueta.</span></label></li>
+      <li class="note">• Não tente pegar o dinheiro do esconderijo nesta missão: a Lucia pega fogo e a missão reinicia.</li>
+    </ul>
+  </section>
+
+  <section class="mission">
+    <div class="num">22</div>
+    <div class="mname">Discharge Time</div>
+    <div class="mdesc">Última missão do capítulo, com a Lucia.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+
+  <h2>🔒 Perdíveis sem missão específica<small>Faça antes de <em>Tourist Trap</em></small></h2>
+
+  <h3>Revistas (casa do Jason)</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="rev-ashes"><span class="txt"><em>Ashes of Glory</em>: mesa ao lado da cama do Jason</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="rev-lethal"><span class="txt"><em>Lethal By Design</em>: mesa da sala</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="rev-orca"><span class="txt"><em>Orca: A Whole Different Animal</em>: mesa da sala, perto da janela leste</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="rev-offhook"><span class="txt"><em>Off the Hook</em>: depósito de ferramentas embaixo da casa</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="rev-bodycopy"><span class="txt"><em>Body Copy</em>: deck dos fundos, perto dos pesos</span></label></li>
+  </ul>
+
+  <h3>Vizinhança do Jason</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="mandy-vizinho"><span class="txt">Mandy filmando o vizinho pelado</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="gary-jacare"><span class="txt">Vizinha com o jacaré (Gary)</span></label></li>
+  </ul>
+
+  <h3>Dinheiro (tudo fora da Family Savings é perdido)</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="esconderijo"><span class="txt">Esvaziar o esconderijo no chão da casa do Jason</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="caixa-correio"><span class="txt">Conferir a caixa de correio (pagamentos pendentes)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="gastar-resto"><span class="txt">Gastar o dinheiro do bolso e o saldo principal do BuckMe (armas, munição, roupas, tatuagens). Não gaste no Ganado, porque ele não vai para o capítulo 2.</span></label></li>
+  </ul>
+
+  <h2>🗺️ Não perdíveis<small>Liberados no capítulo 1, mas dá para fazer depois</small></h2>
+
+  <h3>Itens e armas</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="charutos"><span class="txt">Charutos Macizo (o item aparece em outros lugares depois)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="nipper"><span class="txt">Nipper .38 silenciado: barco espião abandonado, ponta sul da ilha central de Permit Keys</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="fuzil-torre"><span class="txt">Fuzil de precisão + paraquedas: torre perto do trailer do Donnie / da casa do Jason</span></label></li>
+  </ul>
+
+  <h3>Desafios de pesca do Cal</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="pesca-cal-1"><span class="txt"><em>Catch a Bigger Fish</em> (depois de <em>Feng Shui</em>): peixe-papagaio (stoplight parrotfish) com mais de 2 lb em Gambit Bay. Dá o troféu <em>Baited My Tackle</em>.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="pesca-cal-2"><span class="txt">Segundo desafio (depois do primeiro): Atlantic spadefish com mais de 6 lb no Leonida Straits, ao sul de Key Lento. Precisa da isca Medium Saltwater ($56 na Chuck's Tackle &amp; Shot).</span></label></li>
+  </ul>
+  <h3>Locais de saque e roubos</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="saque-colecionador"><span class="txt">Casa do colecionador de armas (sudeste de Key Lento)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="saque-casa-vidente"><span class="txt">Casa da vidente (invasão, leste de Key Lento)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="saque-palafita"><span class="txt">Palafita depois do tiroteio (nordeste de Corsair Key): dinheiro, cocaína e tábua solta no chão</span></label></li>
+  </ul>
+
+  <h3>Outros (não precisa marcar)</h3>
+  <ul>
+    <li class="note">• Mergulhos de tesouro do Kenton: continuam depois do capítulo.</li>
+    <li class="note">• Fliperama da sala do Jason: volta no capítulo 3.</li>
+  </ul>
+</section>
+
+<section class="panel" id="cap2" hidden>
+  <div class="empty">🚧 Capítulo 2: ainda não tem nada aqui.</div>
+</section>
+
+<section class="panel" id="cap3" hidden>
+  <div class="empty">🚧 Capítulo 3: ainda não tem nada aqui.</div>
+</section>
+
+<section class="panel" id="cap4" hidden>
+  <div class="empty">🚧 Capítulo 4: ainda não tem nada aqui.</div>
+</section>
+
+<section class="panel" id="cap5" hidden>
+  <div class="empty">🚧 Capítulo 5: ainda não tem nada aqui.</div>
+</section>
+
+<section class="panel" id="unicos" hidden>
+  <div class="notice">
+    <p>🎲 Eventos aleatórios que só acontecem <b>uma vez</b>, mas que <b>continuam disponíveis</b> nos capítulos seguintes. Os que somem no fim de um capítulo ficam na aba daquele capítulo.</p>
+  </div>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="ev-velha-scooter"><span class="txt">Velha roubando um cara com scooter</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-carro-drogas"><span class="txt">Mulher com carro quebrado e drogas no porta-malas</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-atm"><span class="txt">Assalto no caixa eletrônico</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-baleia"><span class="txt">3 caras na estátua da baleia (Wonder Whale)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-jimmy"><span class="txt">Jimmy, o velho marinheiro bêbado</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-alan-janet"><span class="txt">Alan e Janet (marido procurando a esposa)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-pe-grande"><span class="txt">Pé Grande (a história dele continua depois)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-aviao"><span class="txt">Avião caído com drogas</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-imortal"><span class="txt">Desconhecido "imortal" (torre de rádio perto da casa do Jason) <span class="warn">⚠️ Pode ser só boato.</span></span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-vidente"><span class="txt">Vidente (Key Lento): leituras de $1 a $1.000</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-van-tigre"><span class="txt">Van presa com tigre (sul de Maroon Key / sudoeste de Key Lento)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-cachorro-jetski"><span class="txt">Cachorro no jet-ski (Gambit Bay): cerca de $1.200 + óculos, acontece uma vez só</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-sereio"><span class="txt">Sereio na sessão de fotos (ilha Shoeless Keys)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="ev-cigarro"><span class="txt">Cara pedindo cigarro no Tourist Information</span></label></li>
+  </ul>
+</section>
+
+<section class="panel" id="repetiveis" hidden>
+  <div class="notice">
+    <p>🔁 Eventos e roubos que podem ser feitos <b>mais de uma vez</b>.</p>
+  </div>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="saque-papagaio"><span class="txt">Papagaio atrás da Three Sheets Liquor (repetível)</span></label></li>
+  </ul>
+</section>
+
+<p class="savednote">✅ Os checks ficam salvos só neste celular/navegador.</p>
+<button class="reset" id="reset" type="button">Desmarcar tudo desta aba</button>
+<footer>Lista montada a partir de guias da comunidade. Pode ter erros.</footer>
+
+</main>
+
+<script>
+(function () {
+  var KEY = "gta6-cap1-checks";       // mesma chave da página principal
+  var TABKEY = "gta6-aba";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox][data-id]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  var bar = document.getElementById("bar");
+  var count = document.getElementById("count");
+  var current = null;
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  function panelBoxes() { return current ? Array.prototype.slice.call(current.querySelectorAll('input[type=checkbox][data-id]')) : []; }
+  function update() {
+    var list = panelBoxes();
+    var done = list.filter(function (b) { return b.checked; }).length;
+    count.textContent = done + "/" + list.length;
+    bar.style.width = (list.length ? (done / list.length) * 100 : 0) + "%";
+  }
+  function show(id) {
+    var p = document.getElementById(id);
+    if (!p || !p.classList.contains("panel")) p = panels[0];
+    panels.forEach(function (x) { x.hidden = x !== p; });
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === p.id ? "true" : "false"); });
+    current = p;
+    try { localStorage.setItem(TABKEY, p.id); } catch (e) {}
+    if (location.hash !== "#" + p.id) history.replaceState(null, "", "#" + p.id);
+    var active = document.querySelector('.tabs button[aria-selected="true"]');
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "nearest" });
+    update();
+  }
+
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.dataset.id];
+    b.addEventListener("change", function () {
+      if (b.checked) saved[b.dataset.id] = 1; else delete saved[b.dataset.id];
+      save(); update();
+    });
+  });
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.tab); window.scrollTo(0, 0); }); });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    var list = panelBoxes();
+    if (!list.length || !confirm("Desmarcar todos os itens desta aba?")) return;
+    list.forEach(function (b) { b.checked = false; delete saved[b.dataset.id]; });
+    save(); update();
+  });
+
+  var start = location.hash.slice(1);
+  if (!start) { try { start = localStorage.getItem(TABKEY); } catch (e) {} }
+  show(start || "cap1");
+})();
+</script>
+</body>
+</html>
