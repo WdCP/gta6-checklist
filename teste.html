@@ -134,6 +134,13 @@
   .empty { text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 36px 16px; margin-top: 10px; }
   .savednote { text-align: center; color: var(--muted); font-size: .82rem; margin: 36px 0 0; }
   .reset { margin-top: 12px !important; }
+  .mission.task .num { border-style: dashed; border-color: var(--muted); background: var(--bg); color: var(--muted); font-size: .8rem; }
+  .mission.task .mname { font-weight: 600; font-size: .95rem; color: var(--muted); }
+  .tag.task { background: transparent; border: 1px dashed var(--muted); color: var(--muted); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin: -4px 0 14px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .legend .lm::before { border: 2px solid var(--accent); }
+  .legend .lt::before { border: 2px dashed var(--muted); }
 </style>
 </head>
 <body>
@@ -159,6 +166,7 @@
       </div>
 
   <h2>📖 Missões principais<small>Algumas podem ser feitas em outra ordem; a sequência abaixo é a mais comum</small></h2>
+  <div class="legend"><span class="lm">Missão da história</span><span class="lt">Tarefa da história (não conta como missão)</span></div>
 
   <section class="mission">
     <div class="num">1</div>
@@ -297,9 +305,9 @@
     <div class="none">Nada perdível.</div>
   </section>
 
-  <section class="mission">
-    <div class="num">–</div>
-    <div class="mname">Building a Life <span class="tag opt">só um guia lista</span></div>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Building a Life <span class="tag task">tarefa</span></div>
     <div class="mdesc">Montar móveis com a Lucia.</div>
     <div class="none">Nada perdível.</div>
   </section>
@@ -442,32 +450,33 @@
   </div>
 
   <h2>📖 Missões principais<small>Ordem da PowerPyx; algumas podem mudar de lugar</small></h2>
+  <div class="legend"><span class="lm">Missão da história</span><span class="lt">Tarefa da história (não conta como missão)</span></div>
   <section class="mission">
     <div class="num">1</div>
     <div class="mname">What's in the Bag?</div>
     <div class="mdesc">Começo do capítulo, com a Lucia, no motel.</div>
     <div class="none">Nada perdível. Ao terminar, você volta a ter mundo aberto com a Lucia.</div>
   </section>
-  <section class="mission">
-    <div class="num">2</div>
-    <div class="mname">Take Care of Jason</div>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Take Care of Jason <span class="tag task">tarefa</span></div>
     <div class="mdesc">Cuidar do Jason no quarto do motel. Fica aberta por um tempo e se completa sozinha mais adiante.</div>
     <div class="none">Nada perdível (é obrigatória).</div>
   </section>
-  <section class="mission">
-    <div class="num">3</div>
-    <div class="mname">Overnight Charges</div>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Overnight Charges <span class="tag task">tarefa</span></div>
     <div class="mdesc">Conversar com a Linda, a gerente do motel.</div>
     <div class="none">Nada perdível.</div>
   </section>
   <section class="mission">
-    <div class="num">4</div>
+    <div class="num">2</div>
     <div class="mname">Just Moved In</div>
     <div class="mdesc">Primeiros dias no motel.</div>
     <div class="none">Nada perdível.</div>
   </section>
   <section class="mission">
-    <div class="num">5</div>
+    <div class="num">3</div>
     <div class="mname">Girl's Trip</div>
     <div class="mdesc">A Lucia sai atrás de remédios para o Jason.</div>
     <div class="sub">Libera depois</div>
@@ -479,7 +488,7 @@
     </ul>
   </section>
   <section class="mission">
-    <div class="num">6</div>
+    <div class="num">4</div>
     <div class="mname">Moses</div>
     <div class="mdesc">Levar um carro para o Moses, em Port Gellhorn.</div>
     <div class="sub">Durante a missão</div>
@@ -487,21 +496,21 @@
       <li class="note">• O <b>primeiro registro de carro é grátis</b>; os seguintes custam uns $4.650 a $5.750. Use num carro bom, sem rastreador e repintado.</li>
     </ul>
   </section>
-  <section class="mission">
-    <div class="num">7</div>
-    <div class="mname">Painkiller Supplier</div>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Painkiller Supplier <span class="tag task">tarefa</span></div>
     <div class="mdesc">Procurar um fornecedor de remédios.</div>
     <div class="none">Nada perdível.</div>
   </section>
   <section class="mission">
-    <div class="num">8</div>
+    <div class="num">5</div>
     <div class="mname">Ambulance Chaser</div>
     <div class="mdesc">Tirar uma ambulância do caminho.</div>
     <div class="none">Nada perdível.</div>
   </section>
-  <section class="mission">
-    <div class="num">9</div>
-    <div class="mname">Behind on Payments</div>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Behind on Payments <span class="tag task">tarefa</span></div>
     <div class="mdesc">Acertar a conta do quarto com a Linda.</div>
     <div class="sub">Durante a missão</div>
     <ul>
@@ -509,7 +518,7 @@
     </ul>
   </section>
   <section class="mission">
-    <div class="num">10</div>
+    <div class="num">6</div>
     <div class="mname">Slam Dunk</div>
     <div class="mdesc">Mais uma busca por remédios.</div>
     <div class="sub">Durante a missão</div>
@@ -518,7 +527,7 @@
     </ul>
   </section>
   <section class="mission">
-    <div class="num">11</div>
+    <div class="num">7</div>
     <div class="mname">Daily Driver</div>
     <div class="mdesc">Roubar um carro para o Moses.</div>
     <div class="sub">Durante a missão</div>
@@ -527,20 +536,20 @@
     </ul>
   </section>
   <section class="mission">
-    <div class="num">12</div>
+    <div class="num">8</div>
     <div class="mname">Breakfast Run</div>
     <div class="mdesc">Ver como o Jason está.</div>
     <div class="none">Nada perdível.</div>
   </section>
   <section class="mission">
-    <div class="num">13</div>
+    <div class="num">9</div>
     <div class="mname">Coffee Break</div>
     <div class="mdesc">Um café no motel. Libera a troca entre Jason e Lucia.</div>
     <div class="none">Nada perdível. Libera várias atividades opcionais (veja o fim da página).</div>
   </section>
-  <section class="mission">
-    <div class="num">14</div>
-    <div class="mname">Prepare for Vice City</div>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Prepare for Vice City <span class="tag task">tarefa</span></div>
     <div class="mdesc">Juntar dinheiro para a mudança.</div>
     <div class="sub">Durante a missão</div>
     <ul>
@@ -548,7 +557,7 @@
     </ul>
   </section>
   <section class="mission">
-    <div class="num">15</div>
+    <div class="num">10</div>
     <div class="mname">Afternoon Delight</div>
     <div class="mdesc">Um roubo junto com a Vicki.</div>
     <div class="sub">Durante a missão</div>
@@ -557,7 +566,7 @@
     </ul>
   </section>
   <section class="mission pnr">
-    <div class="num">16</div>
+    <div class="num">11</div>
     <div class="mname">Checking Out <span class="tag pnr">PONTO SEM VOLTA</span></div>
     <div class="mdesc">Mudança para Vice City. Aparece no mapa como "Move to Vice City".</div>
     <div class="sub">Durante a missão</div>
