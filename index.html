@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14111c">
 <meta name="robots" content="noindex">
-<title>GTA VI · Checklist Capítulo 1</title>
+<title>GTA VI · Checklist</title>
 <style>
   :root {
     --bg: #14111c;
@@ -122,22 +122,51 @@
     border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font: inherit; font-size: .85rem;
   }
   footer { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 18px; }
+
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin: 12px -14px 0; padding: 0 14px 2px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button {
+    flex: 0 0 auto; font: inherit; font-size: .85rem; font-weight: 600; color: var(--muted);
+    background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tabs button[aria-selected="true"] { color: #14111c; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; }
+  .empty { text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 36px 16px; margin-top: 10px; }
+  .savednote { text-align: center; color: var(--muted); font-size: .82rem; margin: 36px 0 0; }
+  .reset { margin-top: 12px !important; }
+  .mission.task .num { border-style: dashed; border-color: var(--muted); background: var(--bg); color: var(--muted); font-size: .8rem; }
+  .mission.task .mname { font-weight: 600; font-size: .95rem; color: var(--muted); }
+  .tag.task { background: transparent; border: 1px dashed var(--muted); color: var(--muted); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin: -4px 0 14px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .legend .lm::before { border: 2px solid var(--accent); }
+  .legend .lt::before { border: 2px dashed var(--muted); }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1><span>GTA VI</span> · Capítulo 1 por missão</h1>
-    <div class="progress"><div class="bar"><div id="bar"></div></div><span id="count">0/0</span></div>
-  </header>
+<header>
+  <h1><span>GTA VI</span> · Checklist</h1>
+  <nav class="tabs" role="tablist">
+    <button data-tab="cap1">Cap. 1</button>
+    <button data-tab="cap2">Cap. 2</button>
+    <button data-tab="cap3">Cap. 3</button>
+    <button data-tab="cap4">Cap. 4</button>
+    <button data-tab="cap5">Cap. 5</button>
+    <button data-tab="unicos">Eventos únicos</button>
+    <button data-tab="repetiveis">Repetíveis</button>
+  </nav>
+  <div class="progress"><div class="bar"><div id="bar"></div></div><span id="count">0/0</span></div>
+</header>
 
-  <div class="notice">
+<section class="panel" id="cap1">
+<div class="notice">
     <p>⛔ <b>Ponto sem volta:</b> iniciar <em>Tourist Trap</em> ("Take Up Mattia's Offer"). Faça um <b>save manual separado</b> antes. O jogo não tem replay de missão.</p>
     <p>📋 Os itens aparecem na missão que os libera ou em que acontecem. O que não pertence a nenhuma missão fica no fim.</p>
-    <p>✅ Os checks ficam salvos só neste celular/navegador.</p>
-  </div>
+      </div>
 
   <h2>📖 Missões principais<small>Algumas podem ser feitas em outra ordem; a sequência abaixo é a mais comum</small></h2>
+  <div class="legend"><span class="lm">Missão da história</span><span class="lt">Tarefa da história (não conta como missão)</span></div>
 
   <section class="mission">
     <div class="num">1</div>
@@ -276,9 +305,9 @@
     <div class="none">Nada perdível.</div>
   </section>
 
-  <section class="mission">
-    <div class="num">–</div>
-    <div class="mname">Building a Life <span class="tag opt">só um guia lista</span></div>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Building a Life <span class="tag task">tarefa</span></div>
     <div class="mdesc">Montar móveis com a Lucia.</div>
     <div class="none">Nada perdível.</div>
   </section>
@@ -385,7 +414,7 @@
     <li><label class="item"><input type="checkbox" data-id="gastar-resto"><span class="txt">Gastar o dinheiro do bolso e o saldo principal do BuckMe (armas, munição, roupas, tatuagens). Não gaste no Ganado, porque ele não vai para o capítulo 2.</span></label></li>
   </ul>
 
-  <h2>🗺️ Não perdíveis<small>Rastreio geral, sem pressa: dá para fazer depois do capítulo 1</small></h2>
+  <h2>🗺️ Não perdíveis<small>Liberados no capítulo 1, mas dá para fazer depois</small></h2>
 
   <h3>Itens e armas</h3>
   <ul>
@@ -399,7 +428,237 @@
     <li><label class="item"><input type="checkbox" data-id="pesca-cal-1"><span class="txt"><em>Catch a Bigger Fish</em> (depois de <em>Feng Shui</em>): peixe-papagaio (stoplight parrotfish) com mais de 2 lb em Gambit Bay. Dá o troféu <em>Baited My Tackle</em>.</span></label></li>
     <li><label class="item"><input type="checkbox" data-id="pesca-cal-2"><span class="txt">Segundo desafio (depois do primeiro): Atlantic spadefish com mais de 6 lb no Leonida Straits, ao sul de Key Lento. Precisa da isca Medium Saltwater ($56 na Chuck's Tackle &amp; Shot).</span></label></li>
   </ul>
-  <h3>Eventos aleatórios e encontros</h3>
+  <h3>Locais de saque e roubos</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="saque-colecionador"><span class="txt">Casa do colecionador de armas (sudeste de Key Lento)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="saque-casa-vidente"><span class="txt">Casa da vidente (invasão, leste de Key Lento)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="saque-palafita"><span class="txt">Palafita depois do tiroteio (nordeste de Corsair Key): dinheiro, cocaína e tábua solta no chão</span></label></li>
+  </ul>
+
+  <h3>Outros (não precisa marcar)</h3>
+  <ul>
+    <li class="note">• Mergulhos de tesouro do Kenton: continuam depois do capítulo.</li>
+    <li class="note">• Fliperama da sala do Jason: volta no capítulo 3.</li>
+  </ul>
+</section>
+
+<section class="panel" id="cap2" hidden>
+  <div class="notice">
+    <p>⛔ <b>Ponto sem volta:</b> iniciar <em>Checking Out</em> ("Move to Vice City"). Faça um <b>save manual separado</b> antes.</p>
+    <p>💰 Diferente do capítulo 1, aqui o dinheiro <b>não</b> é perdido.</p>
+    <p>⚠️ = pouca confirmação ou guias que discordam.</p>
+  </div>
+
+  <h2>📖 Missões principais<small>Ordem da PowerPyx; algumas podem mudar de lugar</small></h2>
+  <div class="legend"><span class="lm">Missão da história</span><span class="lt">Tarefa da história (não conta como missão)</span></div>
+  <section class="mission">
+    <div class="num">1</div>
+    <div class="mname">What's in the Bag?</div>
+    <div class="mdesc">Começo do capítulo, com a Lucia, no motel.</div>
+    <div class="none">Nada perdível. Ao terminar, você volta a ter mundo aberto com a Lucia.</div>
+  </section>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Take Care of Jason <span class="tag task">tarefa</span></div>
+    <div class="mdesc">Cuidar do Jason no quarto do motel. Fica aberta por um tempo e se completa sozinha mais adiante.</div>
+    <div class="none">Nada perdível (é obrigatória).</div>
+  </section>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Overnight Charges <span class="tag task">tarefa</span></div>
+    <div class="mdesc">Conversar com a Linda, a gerente do motel.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+  <section class="mission">
+    <div class="num">2</div>
+    <div class="mname">Just Moved In</div>
+    <div class="mdesc">Primeiros dias no motel.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+  <section class="mission">
+    <div class="num">3</div>
+    <div class="mname">Girl's Trip</div>
+    <div class="mdesc">A Lucia sai atrás de remédios para o Jason.</div>
+    <div class="sub">Libera depois</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-vicki-show"><span class="txt">Show particular da Vicki no Delights Cabaret: volte lá <b>logo depois</b> desta missão. Fazer outros trabalhos antes faz perder a oferta.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-how-look"><span class="txt"><em>How Do I Look?</em>: compre uma blusa e uma calça na Bargain World.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-new-look"><span class="txt"><em>New Look</em>: mude cabelo, cor ou maquiagem no Pearl House Hair Salon.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-pick-gun"><span class="txt"><em>Pick Up a Gun</em>: compre uma arma na Gellhorn Outfitters ou pegue a do armário verde.</span></label></li>
+    </ul>
+  </section>
+  <section class="mission">
+    <div class="num">4</div>
+    <div class="mname">Moses</div>
+    <div class="mdesc">Levar um carro para o Moses, em Port Gellhorn.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li class="note">• O <b>primeiro registro de carro é grátis</b>; os seguintes custam uns $4.650 a $5.750. Use num carro bom, sem rastreador e repintado.</li>
+    </ul>
+  </section>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Painkiller Supplier <span class="tag task">tarefa</span></div>
+    <div class="mdesc">Procurar um fornecedor de remédios.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+  <section class="mission">
+    <div class="num">5</div>
+    <div class="mname">Ambulance Chaser</div>
+    <div class="mdesc">Tirar uma ambulância do caminho.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Behind on Payments <span class="tag task">tarefa</span></div>
+    <div class="mdesc">Acertar a conta do quarto com a Linda.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-colar"><span class="txt">Colar da Lucia (só se você comprou no capítulo 1): pague a conta na recepção <b>jogando com a Lucia</b>. Base $900; sobe para uns $1.080 se a Lucia gastar antes, e sobe de novo depois de <em>Slam Dunk</em>. Pague cedo.</span></label></li>
+    </ul>
+  </section>
+  <section class="mission">
+    <div class="num">6</div>
+    <div class="mname">Slam Dunk</div>
+    <div class="mdesc">Mais uma busca por remédios.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-dr-bill"><span class="txt">Reviste o corpo do Dr. Bill antes de ir embora: cerca de $1.000 extras.</span></label></li>
+    </ul>
+  </section>
+  <section class="mission">
+    <div class="num">7</div>
+    <div class="mname">Daily Driver</div>
+    <div class="mdesc">Roubar um carro para o Moses.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-daily-bonus"><span class="txt">Bônus de $500: entregue o Crawler branco sem danos.</span></label></li>
+    </ul>
+  </section>
+  <section class="mission">
+    <div class="num">8</div>
+    <div class="mname">Breakfast Run</div>
+    <div class="mdesc">Ver como o Jason está.</div>
+    <div class="none">Nada perdível.</div>
+  </section>
+  <section class="mission">
+    <div class="num">9</div>
+    <div class="mname">Coffee Break</div>
+    <div class="mdesc">Um café no motel. Libera a troca entre Jason e Lucia.</div>
+    <div class="none">Nada perdível. Libera várias atividades opcionais (veja o fim da página).</div>
+  </section>
+  <section class="mission task">
+    <div class="num">◇</div>
+    <div class="mname">Prepare for Vice City <span class="tag task">tarefa</span></div>
+    <div class="mdesc">Juntar dinheiro para a mudança.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-15k"><span class="txt">Juntar cerca de $15.000 para liberar a missão final. <span class="warn">⚠️ A IGN diz que o valor não é obrigatório; os outros guias dizem que é.</span></span></label></li>
+    </ul>
+  </section>
+  <section class="mission">
+    <div class="num">10</div>
+    <div class="mname">Afternoon Delight</div>
+    <div class="mdesc">Um roubo junto com a Vicki.</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-cofre-delights"><span class="txt">Cofre do Delights (código 2008): além dos $10.000 da missão, pode render uns $1.800 em dinheiro solto. <span class="warn">⚠️ Só a RetroBroker cita esse extra; a Dork não.</span></span></label></li>
+    </ul>
+  </section>
+  <section class="mission pnr">
+    <div class="num">11</div>
+    <div class="mname">Checking Out <span class="tag pnr">PONTO SEM VOLTA</span></div>
+    <div class="mdesc">Mudança para Vice City. Aparece no mapa como "Move to Vice City".</div>
+    <div class="sub">Durante a missão</div>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-moreland-cama"><span class="txt">Escopeta Moreland 850 na cama do quarto: pegue antes de sair (é uma arma comum). <span class="warn">⚠️ Um guia (Beebom) chama de Gutterball; três outros dizem que a Gutterball é a do Kingpin Bowling.</span></span></label></li>
+      <li class="note">• Você perde o Starlet Motel como base. Dinheiro, armas, carros e roupas passam para o capítulo 3. 💾 Save manual antes.</li>
+    </ul>
+  </section>
+
+  <h2>🔒 Perdíveis sem missão específica<small>Faça antes de <em>Checking Out</em></small></h2>
+  <h3>Cartas colecionáveis (Starlet Motel)</h3>
+    <ul>
+      <li class="note">• <span class="warn">⚠️ Três guias dizem que essas cópias se perdem; cinco dizem que existem outras cópias pelo mapa. Pegue por segurança.</span></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-carta-victor"><span class="txt">Carta Victor Maravilla: geladeira da cozinha/cafeteria do motel. É a mais urgente, porque a cozinha fecha depois do capítulo.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-carta-vicki"><span class="txt">Carta Vicki: banheiro do escritório, ao lado do vaso.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-carta-bryson"><span class="txt">Carta Bryson Powers: em cima da máquina de lavar, na lavanderia. <span class="warn">⚠️ Um jogador diz que a lavanderia fica fechada com tábuas depois do capítulo.</span></span></label></li>
+    </ul>
+  <h3>Revistas (Starlet Motel)</h3>
+    <ul>
+      <li class="note">• <span class="warn">⚠️ Um guia diz que se perdem; quatro dizem que existem outras cópias pelo mapa.</span></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-rev-helpme"><span class="txt"><em>Help Me Help You Help Me</em>: mesa da recepção</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-rev-wizard"><span class="txt"><em>Children of Wizard Wang</em>: cafeteria, perto do rádio (ou numa mesa)</span></label></li>
+    </ul>
+  <h3>Interações e missões</h3>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-wyman-carro"><span class="txt">Carro do Wyman: estacionamento do motel, Dominator roxo. Fale com ele <b>jogando com a Lucia</b>, escolha &quot;Car Trouble?&quot;, entre no carro e mantenha o medidor na zona rosa com R2. Recompensa: +3% de Focus e uns $50 pelo BuckMe.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-missing"><span class="txt">Kelly County Missing Persons (depois de <em>Coffee Break</em>): examine o cartaz na recepção do motel para ganhar o número da Tip Line. Ache o galpão em frente à oficina do Moses (dê a volta pela direita e entre por um buraco na parede). Depois ache os 3 corpos e ligue para a Tip Line em cada um: porta-malas de um carro rosa no ferro-velho; embaixo do piso de um trailer perto da caixa d'água (norte); carro afundado perto de uma árvore num lago a oeste. <span class="warn">⚠️ Dois guias dizem que terminar no capítulo 3 pode travar o jogo; um diz que dá para começar no 3. Termine aqui.</span></span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-buggy"><span class="txt">(Ultimate Edition) Visite o Mud Club com o Wyman no fim do capítulo para liberar o '67 Vapid Dominator Buggy (fica na Paradise Garage, em Watson Bay).</span></label></li>
+    </ul>
+  <h3>A checar</h3>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-poacher"><span class="txt">Rifle Island Poacher FF-50 (missão <em>Manhunt</em>): depois de vencer o caçador, pegue o rifle do corpo dele antes de fugir pelo galpão de barcos. <span class="warn">⚠️ Só a Game Checklists cita, e essa missão não aparece na lista do capítulo 2 da PowerPyx.</span></span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-mudclub-roupas"><span class="txt">Roupas e souvenirs do Mud Club (Jason e Lucia). <span class="warn">⚠️ Um jogador diz que o stand parou de vender depois do capítulo; nenhum outro guia fala disso.</span></span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-armarios"><span class="txt">Klose K17 e revólver Morgan personalizados nos armários da Ammu-Nation. <span class="warn">⚠️ Só a RetroBroker cita, junto com o bônus da Ultimate Edition.</span></span></label></li>
+    </ul>
+
+  <h2>🗺️ Não perdíveis<small>Liberados no capítulo 2, mas dá para fazer depois</small></h2>
+  <h3>Armas</h3>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-gutterball"><span class="txt">Escopeta Gutterball Moreland 850: maleta preta na mesa de sinuca iluminada (nordeste) do Kingpin Bowling.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-sm69"><span class="txt">Killtelligence SM-69 (sniper): missão <em>Veteran Hunted</em>, só com o Jason, na cabana do Bret perto do Mount Kalaga. Paga $500 e libera os alvos de caça (<em>Target Decks</em>).</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-darknite"><span class="txt">Darknite Drifter (escopeta de cano duplo): cerca de $2.400 na Gellhorn Outfitters.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-klose"><span class="txt">Klose K17: num quarto abandonado do Starlet Motel, pelas dicas de roubo do Dunk. <span class="warn">⚠️ Um guia diz que isso é no capítulo 3.</span></span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-cpd"><span class="txt">CPD Moreland 850: missão secreta <em>By Invitation Only</em>. No centro de Capri, pegue 1 ou 2 estrelas da polícia local e se renda. Depois de fugir da cela, pegue a escopeta no porta-malas aberto da viatura (ela não é entregue sozinha).</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-shortstraw"><span class="txt">Final Chapter Shortstraw (escopeta) + carro Devil's Rope Gauntlet: roubo na Hog Stars Garage, em Ambrosia (operação ilegal; veja a aba Repetíveis).</span></label></li>
+    </ul>
+  <h3>Roubos e cofres</h3>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-kingpin"><span class="txt">Kingpin Bowling: relógio Crowex Octane Orca, a Gutterball e o cofre do escritório (código 0300 ou explosivo). Se não fizer agora, vira uma operação ilegal no capítulo 3.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-avery"><span class="txt">Avery Pawn: roubo da loja de penhores (código do cofre aleatório); venda no trailer do Dunk.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-cofres"><span class="txt">Cofres com código: Brooks Boatworks (6823) e La Cascara Motel (6969).</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-dunk-dicas"><span class="txt">Dicas de roubo do Dunk: trailer park Lost Vista, Scattered Pines e o quarto abandonado do motel.</span></label></li>
+    </ul>
+  <h3>Missões e atividades</h3>
+    <ul>
+      <li><label class="item"><input type="checkbox" data-id="c2-thrillbillies"><span class="txt">Thrillbillies (Billy, Mud Club; o Wyman apresenta): até $2.500 pelo 1º lugar e roupas de souvenir. A linha do Billy continua no capítulo 3.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-twist"><span class="txt">Twist Wrist, Smash, Grab (Billy): carro-forte; uns $2.000 + uma moto Sanchez.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-kyle"><span class="txt">Kyle / Fazenda McKittrick (panfleto <em>Pilot Wanted</em> na porta do escritório do motel; primeira parte com a Lucia, $400). A última parte (<em>Buddy?</em>) tem dois finais. <b>Faça save antes de cada parte.</b> <span class="warn">⚠️ Alguns guias dizem que, se o Kyle morrer ou o avião cair, as missões seguintes travam; outro diz que é só um risco.</span></span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-moses-carros"><span class="txt">Roubar carros para o Moses (depois de <em>Daily Driver</em>): até 6 carros; recompensa final é o Sultan do Moses.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-impound"><span class="txt">Impounded Vehicle: recupere o carro da Lucia no pátio de apreensão de Port Gellhorn. Tire seus carros de lá antes de <em>Checking Out</em>.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-sinuca"><span class="txt">Sinuca no Delights Cabaret (depois de <em>Afternoon Delight</em>): ele some no fim do capítulo, mas volta quando o clube reabrir.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-corridas"><span class="txt">Time trial de 1 minuto no Gellhorn Raceway (libera as corridas), time trial do Dragway e concurso de tiro em iguanas.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-meditacao"><span class="txt">Meditações de Kelly County (cada uma vale uma vez para o Jason e uma para a Lucia): Swamp Meditation (Buckskin Swamp), Worn Stone Meditation (Emerald River, Camp Moonflower), Red Rocks Meditation (Manifest Canyon).</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-gatos"><span class="txt">3 gatos do motel e pesos na piscina: pequenos bônus de atributos.</span></label></li>
+      <li><label class="item"><input type="checkbox" data-id="c2-chapeu"><span class="txt">Chapéu Genuine Cowboy Hat ($35): venda de garagem no sul de Port Gellhorn. <span class="warn">⚠️ Um jogador diz que sumiu no capítulo 4; outros dizem que vendas de garagem voltam.</span></span></label></li>
+    </ul>
+  <h3>Outros (não precisa marcar)</h3>
+    <ul>
+      <li class="note">• Escanear cartazes de Port Gellhorn com o app WAiNK pode revelar objetivos locais. <span class="warn">⚠️ Só a RetroBroker cita.</span></li>
+      <li class="note">• Armas são compartilhadas entre Jason e Lucia, mas munição e acessórios são de cada um.</li>
+      <li class="note">• A Family Savings não pode ser sacada.</li>
+    </ul>
+</section>
+
+<section class="panel" id="cap3" hidden>
+  <div class="empty">🚧 Capítulo 3: ainda não tem nada aqui.</div>
+</section>
+
+<section class="panel" id="cap4" hidden>
+  <div class="empty">🚧 Capítulo 4: ainda não tem nada aqui.</div>
+</section>
+
+<section class="panel" id="cap5" hidden>
+  <div class="empty">🚧 Capítulo 5: ainda não tem nada aqui.</div>
+</section>
+
+<section class="panel" id="unicos" hidden>
+  <div class="notice">
+    <p>🎲 Eventos aleatórios que só acontecem <b>uma vez</b>, mas que <b>continuam disponíveis</b> nos capítulos seguintes. Os que somem no fim de um capítulo ficam na aba daquele capítulo.</p>
+    <p class="warn">⚠️ Sem confirmação: alguns podem se repetir, e o capítulo indica só a região onde foram vistos; podem aparecer antes ou depois.</p>
+  </div>
+  <h3>Capítulo 1: Leonida Keys</h3>
   <ul>
     <li><label class="item"><input type="checkbox" data-id="ev-velha-scooter"><span class="txt">Velha roubando um cara com scooter</span></label></li>
     <li><label class="item"><input type="checkbox" data-id="ev-carro-drogas"><span class="txt">Mulher com carro quebrado e drogas no porta-malas</span></label></li>
@@ -416,43 +675,132 @@
     <li><label class="item"><input type="checkbox" data-id="ev-sereio"><span class="txt">Sereio na sessão de fotos (ilha Shoeless Keys)</span></label></li>
     <li><label class="item"><input type="checkbox" data-id="ev-cigarro"><span class="txt">Cara pedindo cigarro no Tourist Information</span></label></li>
   </ul>
-
-  <h3>Locais de saque e roubos</h3>
+  <h3>Capítulo 2: Port Gellhorn</h3>
   <ul>
-    <li><label class="item"><input type="checkbox" data-id="saque-papagaio"><span class="txt">Papagaio atrás da Three Sheets Liquor (repetível)</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="saque-colecionador"><span class="txt">Casa do colecionador de armas (sudeste de Key Lento)</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="saque-casa-vidente"><span class="txt">Casa da vidente (invasão, leste de Key Lento)</span></label></li>
-    <li><label class="item"><input type="checkbox" data-id="saque-palafita"><span class="txt">Palafita depois do tiroteio (nordeste de Corsair Key): dinheiro, cocaína e tábua solta no chão</span></label></li>
+    <li class="note">• <span class="warn">⚠️ Aparecem em mapas de fãs; nenhum guia diz se somem depois do capítulo.</span></li>
+    <li><label class="item"><input type="checkbox" data-id="c2-ev-beefslap"><span class="txt">Beefslap (Port Gellhorn)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="c2-ev-ufo"><span class="txt">UFO Believer (Port Gellhorn). A abdução de OVNI aparece a partir do capítulo 2, por volta das 2h; se não aparecer, tente outra noite. <span class="warn">⚠️ Só um guia cita o horário.</span></span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="c2-ev-peeping"><span class="txt">Peeping Tom (Port Gellhorn)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="c2-ev-dumpster"><span class="txt">Dumpster Diver (Port Gellhorn)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="c2-ev-kolt-bust"><span class="txt">Police Bust, Kolt &amp; Associates (Port Gellhorn)</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="c2-ev-kolt-revenge"><span class="txt">Revenge on Kolt Associates (Port Gellhorn): o Sal pede vingança contra o Booker no Kingpin Bowling.</span></label></li>
   </ul>
+</section>
 
-  <h3>Outros (não precisa marcar)</h3>
+<section class="panel" id="repetiveis" hidden>
+  <div class="notice">
+    <p>🔁 <b>Operações ilegais</b> (ícone amarelo no mapa): 39 no total, contam para os 100%. Depois do roubo o ícone fica cinza e a operação volta após um tempo, com dinheiro e drogas de novo.</p>
+    <p>⭐ Armas e relógios únicos saem <b>uma vez só</b>. Se esquecer algum, ele continua lá na próxima vez. Carros de recompensa: registre ou guarde para não perder.</p>
+    <p>🏪 Lojas roubadas reabrem depois de uns dois dias no jogo.</p>
+  </div>
+  <h3>Leonida Keys (capítulo 1)</h3>
   <ul>
-    <li class="note">• Mergulhos de tesouro do Kenton: continuam depois do capítulo.</li>
-    <li class="note">• Fliperama da sala do Jason: volta no capítulo 3.</li>
+    <li><label class="item"><input type="checkbox" data-id="saque-papagaio"><span class="txt">Exotic Animals Front: papagaio atrás da Three Sheets Liquor, em Key Lento.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-manatee"><span class="txt">Kingfishers · Manatee Motel (sudoeste de Hamlet, acima das Shoeless Keys): sniper única KingFisher's Laird 350.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-sunrise"><span class="txt">Kingfishers · Sunrise RV Park (norte do Cottonmouth Lake): cofre do depósito do cais 6769; revólver único Kingfishers Akulus.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-shacks"><span class="txt">Kingfishers · Fishing Shacks (oeste do Gullet Marsh).</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-weedgrow-ind"><span class="txt">Industrial Weed Grow (norte de Mariana County, nordeste da Tola Bay): SMG única Chronic Vatra e o carro Vapid Cultivator Sandking.</span></label></li>
   </ul>
+  <h3>Port Gellhorn e Kelly County (capítulo 2)</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="op-kingpin"><span class="txt">Kolts · Kingpin Bowling: cofre 0300; escopeta Gutterball e relógio Crowex Octane Orca (também na aba Cap. 2).</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-june"><span class="txt">Kolts · June Warehouse (oeste do Delights Cabaret): SMG única Kolt Vatra e o carro Vapid Truth &amp; Justice Caracara.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-cascara"><span class="txt">Kolts · La Cascara Motel (lado oeste): cofre 6969; SMG Scrapper VF5C e um Vapid Firebug Dominator vermelho.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-brooks"><span class="txt">Kolts · Brooks Boatworks (norte da Pay 'n' Spray): cofre 6823 (o segundo abre com chave de fenda); fuzil Clunker 556 e um Vapid Smuggler Caracara laranja.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-stash"><span class="txt">Kolts · Stash House (noroeste da Wasteland Off-Road; marcada depois de <em>Girl's Trip</em>): fuzil Kolt 556 no balcão da cozinha.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-backroom"><span class="txt">Backroom Weed Front: fundos do Pearl House Hair Salon, sul de Port Gellhorn.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-walker"><span class="txt">Walker Farm (Frogswater, leste de Port Gellhorn).</span></label></li>
+  </ul>
+  <h2>🗺️ Outras regiões<small>Liberam com o avanço da história</small></h2>
+  <h3>M7</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="op-m7"><span class="txt">M7 Compound (Hamlet, leste da Layin' Ink): cofre 7777.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-m7weed"><span class="txt">Weed Grow (leste do Lake Tallaloko, Lummox County).</span></label></li>
+  </ul>
+  <h3>La Polilla Negra</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="op-palmer"><span class="txt">Palmer Fishing Warehouse (Bobcat Key / Watson Bay): cofre 1886; fuzil KZ-59, relógio Crowex Octane Elite e lança-granadas GLR 40.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-watson"><span class="txt">Watson Bay Safehouse (leste da Watson Bay).</span></label></li>
+  </ul>
+  <h3>Final Chapter</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="op-irons"><span class="txt">Irons Building Supply (Ambrosia).</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-hogstars"><span class="txt">Hog Stars Garage (Ambrosia): cofre sem código; escopeta Final Chapter Shortstraw e o carro Devil's Rope Gauntlet (registre o carro para não perder).</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-biker"><span class="txt">Biker Hideout (sul do Lake Leonida): cofre 1982; revólver Ride Free H&amp;L .38 e a moto LCC Monarch Avarus.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-farmfix"><span class="txt">Farm Fix Meth Lab (Leonard County, norte de Belville): cofre 2121; escopeta Throttler Verro e a moto Western Searing Zombie Bobber.</span></label></li>
+  </ul>
+  <h3>San4San</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="op-janjak"><span class="txt">JanJak's Garage.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-parlor"><span class="txt">Parlor Apartments (South Rockridge).</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-sneaker"><span class="txt">Illegal Sneaker Trade (centro de La Perle, Drip Drops): cofre 4124.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-laperle"><span class="txt">La Perle Trap House (noroeste de La Perle).</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-studio"><span class="txt">Sound4Sond Studio (Stockyard): pistola San4San K17 e o carro Buckingham Bourbon Windsor.</span></label></li>
+  </ul>
+  <h3>PTT Youngin$</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="op-southside"><span class="txt">Southside Trap House.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-kamar"><span class="txt">Kamar Devon Community Center (Southside).</span></label></li>
+  </ul>
+  <h3>Guardia Brothers</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="op-casa"><span class="txt">Casa Guardia (Little Cuba): cofre 1965; fuzil Guardia Brothers FRA e relógio Crowex Ambassador.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-saberyard"><span class="txt">Saber Shipping Yard (Little Cuba): cofre 8046.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-saberfac"><span class="txt">Saber Shipping Facility (Balsero): SMG Guardia Brothers VF5 e relógio B&amp;G Ark Royal Ashore. <span class="warn">⚠️ Cofre: 1122 num guia, 1965 em outros.</span></span></label></li>
+  </ul>
+  <h3>Outros criminosos</h3>
+  <ul>
+    <li><label class="item"><input type="checkbox" data-id="op-radar"><span class="txt">Mill Station Radar Base.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-slator"><span class="txt">Slator Towing Inc (Salton).</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-carrier"><span class="txt">Leonida Carrier Warehouse.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-cigar"><span class="txt">Cigar Import Front.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-chatfield"><span class="txt">Chatfield Storage &amp; Logistics (Waxman Island).</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-oceanlab"><span class="txt">Ocean Beach Lab: Zodiac Nipper .38.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-vespucci"><span class="txt">Vespucci Mansion (Vespucci Island): fuzil Kingpin Heathen e um Progen Royal Ruby Emerus de graça.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-gasmeth"><span class="txt">Gas Station Meth Front.</span></label></li>
+    <li><label class="item"><input type="checkbox" data-id="op-carter"><span class="txt">Carter Mining Boathouse.</span></label></li>
+  </ul>
+</section>
 
-  <button class="reset" id="reset" type="button">Desmarcar tudo</button>
-  <footer>Lista montada a partir de guias da comunidade. Pode ter erros.</footer>
+<p class="savednote">✅ Os checks ficam salvos só neste celular/navegador.</p>
+<button class="reset" id="reset" type="button">Desmarcar tudo desta aba</button>
+<footer>Lista montada a partir de guias da comunidade. Pode ter erros.</footer>
+
 </main>
 
 <script>
 (function () {
-  // Mesma chave e mesmos IDs da página principal: os checks valem nas duas.
-  var KEY = "gta6-cap1-checks";
+  var KEY = "gta6-cap1-checks";       // mesma chave da página principal
+  var TABKEY = "gta6-aba";
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 
   var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox][data-id]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
   var bar = document.getElementById("bar");
   var count = document.getElementById("count");
+  var current = null;
 
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  function panelBoxes() { return current ? Array.prototype.slice.call(current.querySelectorAll('input[type=checkbox][data-id]')) : []; }
   function update() {
-    var done = boxes.filter(function (b) { return b.checked; }).length;
-    count.textContent = done + "/" + boxes.length;
-    bar.style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + "%";
+    var list = panelBoxes();
+    var done = list.filter(function (b) { return b.checked; }).length;
+    count.textContent = done + "/" + list.length;
+    bar.style.width = (list.length ? (done / list.length) * 100 : 0) + "%";
   }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  function show(id) {
+    var p = document.getElementById(id);
+    if (!p || !p.classList.contains("panel")) p = panels[0];
+    panels.forEach(function (x) { x.hidden = x !== p; });
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === p.id ? "true" : "false"); });
+    current = p;
+    try { localStorage.setItem(TABKEY, p.id); } catch (e) {}
+    if (location.hash !== "#" + p.id) history.replaceState(null, "", "#" + p.id);
+    var active = document.querySelector('.tabs button[aria-selected="true"]');
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "nearest" });
+    update();
   }
 
   boxes.forEach(function (b) {
@@ -462,15 +810,19 @@
       save(); update();
     });
   });
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.tab); window.scrollTo(0, 0); }); });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
 
   document.getElementById("reset").addEventListener("click", function () {
-    if (!confirm("Desmarcar todos os itens?")) return;
-    saved = {}; save();
-    boxes.forEach(function (b) { b.checked = false; });
-    update();
+    var list = panelBoxes();
+    if (!list.length || !confirm("Desmarcar todos os itens desta aba?")) return;
+    list.forEach(function (b) { b.checked = false; delete saved[b.dataset.id]; });
+    save(); update();
   });
 
-  update();
+  var start = location.hash.slice(1);
+  if (!start) { try { start = localStorage.getItem(TABKEY); } catch (e) {} }
+  show(start || "cap1");
 })();
 </script>
 </body>
