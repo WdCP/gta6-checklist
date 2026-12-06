@@ -220,6 +220,7 @@
     .side .secbox.active > .sec { color: var(--accent2); }
     .side .sec .arr { display: inline-block; color: var(--accent); transition: transform .15s; }
     .side .secbox.open .sec .arr { transform: rotate(90deg); }
+    .side .sec .arr.none { width: .6em; }
     .side .subs { display: none; padding-left: 14px; }
     .side .secbox.open .subs { display: block; }
     .side button.sub { display: block; width: 100%; text-align: left; border-radius: 10px; margin: 0 0 4px; background: none; border-color: transparent; }
@@ -881,7 +882,7 @@
     b.addEventListener("click", function () { go(lastIn[s.id] || s.views[0][0]); });
     bottom.appendChild(b);
     var box = document.createElement("div"); box.className = "secbox"; box.dataset.sec = s.id;
-    var h = document.createElement("button"); h.type = "button"; h.className = "sec"; h.innerHTML = '<span class="arr">▸</span> ' + s.icon + " " + esc(s.label);
+    var h = document.createElement("button"); h.type = "button"; h.className = "sec"; h.innerHTML = (s.views.length > 1 ? '<span class="arr">▸</span> ' : '<span class="arr none"></span> ') + s.icon + " " + esc(s.label);
     h.addEventListener("click", function () {
       if (s.views.length === 1) { go(s.views[0][0]); return; }
       box.classList.toggle("open");
