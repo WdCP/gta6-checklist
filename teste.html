@@ -263,19 +263,23 @@
   .mhov b { color: var(--text); }
   .mfundo { display: block; color: var(--muted); font-size: .78rem; margin-top: 4px; cursor: pointer; }
   li.pin > .item { outline: 2px solid #ffd54a; outline-offset: 1px; }
+  .where { white-space: normal; max-width: 100%; }   /* nomes longos de sub-região quebram linha em vez de alargar a página */
+  .item .txt { min-width: 0; overflow-wrap: anywhere; }
+  .copies .maplink, .maplink { white-space: normal; max-width: 100%; }
   .item .txt { cursor: pointer; }
 
   /* celular: mapa em cima, preso no topo, recolhível */
   @media (max-width: 899px) {
     .shell { display: flex; flex-direction: column; }
-    .mapa { order: -1; position: sticky; top: 0; z-index: 9; margin: 8px 10px 0; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+    .shell > main { width: 100%; min-width: 0; box-sizing: border-box; }   /* sem isso a fileira de sub-abas estica a página além da tela */
+    .mapa { order: -1; position: -webkit-sticky; position: sticky; top: 0; z-index: 9; margin: 8px 10px 0; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
     #msvg { max-height: 26vh; margin-top: 2px; }
     .mapa { padding: 6px 8px; }
     .mbar { margin-top: 2px; min-height: 24px; }
     .mfiltro { font-size: .8rem; }
     .mhov { min-height: 1.3em; font-size: .76rem; margin-top: 0; }
     header { position: static; }
-    .mfundo { display: none; }
+    .mfundo { margin-top: 2px; font-size: .74rem; }
   }
   /* computador: terceira coluna */
   @media (min-width: 900px) {
@@ -1251,9 +1255,10 @@
     b.addEventListener("click", function () { modelo = b.dataset.m; fD = null; fS = null; aberto = null; limparHl(); aplicar(); });
   });
   $("mfundo").addEventListener("change", function (e) { bg.style.display = e.target.checked ? "" : "none"; svg.classList.toggle("fundo", e.target.checked); });
-  $("mfold").addEventListener("click", function () {
-    var c = $("mcorpo"), ab = c.hidden; c.hidden = !ab; this.setAttribute("aria-expanded", ab ? "true" : "false"); this.textContent = ab ? "▾" : "▸";
-  });
+  function dobrar(ab) { var c = $("mcorpo"), b = $("mfold"); c.hidden = !ab; b.setAttribute("aria-expanded", ab ? "true" : "false"); b.textContent = ab ? "▾" : "▸";
+    try { localStorage.setItem("gta6-mapa-aberto", ab ? "1" : "0"); } catch (e) {} }
+  $("mfold").addEventListener("click", function () { dobrar($("mcorpo").hidden); });
+  try { if (localStorage.getItem("gta6-mapa-aberto") === "0" && window.matchMedia && window.matchMedia("(max-width: 899px)").matches) dobrar(false); } catch (e) {}
 
   // contagem de itens da aba atual por distrito/sub-região (ignora o próprio filtro do mapa)
   window.mapaAtualizar = function (cur) {
